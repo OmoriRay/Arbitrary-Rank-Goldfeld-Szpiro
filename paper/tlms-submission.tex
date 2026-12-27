@@ -31,7 +31,7 @@
 \author{omoriray}
 % \address{[Institution and postal address]}
 % \email{[Corresponding author's email]}
-\date{December 28, 2026 (v2.0.0)}
+\date{December 28, 2026 (v2.0.1)}
 \subjclass[2020]{Primary 11G05, 11G40; Secondary 11M41}
 \keywords{Goldfeld--Szpiro conjecture, elliptic curves, Tate--Shafarevich groups,
 canonical heights, real periods, regulators, explicit formula}
@@ -39,10 +39,15 @@ canonical heights, real periods, regulators, explicit formula}
 \begin{abstract}
 For an elliptic curve over the rationals let $N$ be its conductor,
 $H=\max(|c_4|^3,c_6^2)$ its minimal invariant height and $r$ its rank.
-Assuming strong Birch and Swinnerton-Dyer and elliptic-curve RH, we bound
-the order of the Tate--Shafarevich group times the finite Tamagawa
-product by $H^{1/12}\exp(O(\log H/\log\log H))$ with an absolute
-constant. No bound on the Szpiro ratio is required. For bounded
+Assuming strong Birch and Swinnerton-Dyer and elliptic-curve RH, we
+bound the order of the Tate--Shafarevich group times the finite
+Tamagawa product $C_E$. Uniformly in rank we have
+\[
+ \sE\,C_E\le H^{1/12}
+ \exp\left(\left(\frac{\log 2}{2}+o(1)\right)
+                \frac{\log H}{\log\log H}\right).
+\]
+No bound on the Szpiro ratio is required. For bounded
 ratio the exponential loss is $\exp(O(\log N/\log\log N))$.
 We give finite inequalities before and after division by the regulator,
 retaining the contribution of every central zero. An unconditional
@@ -140,12 +145,13 @@ For $T\ge2$ define
  B_T=\frac{h\log 2}{T}+4(e^{T/2}-1),\qquad
  p_E=\frac{b_E^2}{2\pi c_\infty}.
 \end{equation}
-Our default choice and its scale are
+For a simple finite bound we use
 \begin{equation}\label{choice}
  X=e^4+h,\qquad U=\log X,\qquad T=2U-4\log U.
 \end{equation}
-In particular $T\sim2\log\log N$. All finite bounds below that
-involve $T$ hold for every $T\ge2$ unless \eqref{choice} is specified.
+Here $T\sim2\log\log N$. We also use $T=2\log h$ for the
+asymptotics in Theorem~\ref{cancel}. All bounds with free $T$
+hold for every $T\ge2$.
 
 \begin{theorem}[Tier 1, with the regulator]\label{intermediate}
 Assume (SB) and (RH). Then $r\le R_T$ and
@@ -163,17 +169,20 @@ Assume (SB) and (RH). Write $\sigma=\sigma_E$. For $r\ge1$,
 \begin{equation}\label{ratio}
  \frac{\sE\,C_E}{p_E H^{1/12}}
  \le e^{B_T}(800\sigma^2)^2
-          \left(576\sigma\,\frac{rT}{h}\right)^r .
+           \left(4\sigma\,\frac{rT}{h}\right)^r .
 \end{equation}
 For $r=0$ the right side can be replaced by $e^{B_T}$.
-With $A=\log(1728d_0/(\pi e))$, as $N\to\infty$ we have
+Put $M=6d_0/(\pi e)<1/2$, with $d_0$ as in \eqref{offset}.
+As $N\to\infty$, for each fixed $s\ge1$ we have
 \begin{align}
  \log\frac{\sE\,C_E}{H^{1/12}}
- &\le \left(\frac{A+\log s}{2}+o_s(1)\right)
-     \frac{\log N}{\log\log N} &&(\sigma_E\le s,\ s\ge1\text{ fixed}),\label{quant}\\
+ &\le \frac{h}{2\log h}
+    \left(\log2+\log^+(Ms)+O_s\left(\frac1{\log h}\right)\right)
+    &&(\sigma_E\le s),\label{quant}\\
  \log\frac{\sE\,C_E}{H^{1/12}}
- &\le \left(\frac A2+o(1)\right)
-     \frac{\log H}{\log\log H} &&(\text{all }E/\Q).\label{allheight}
+ &\le \frac{\log H}{2\log\log H}
+    \left(\log2+O\left(\frac1{\log\log H}\right)\right)
+    &&(\text{all }E/\Q).\label{allheight}
 \end{align}
 The constants in the last line are absolute.
 \end{theorem}
@@ -362,17 +371,18 @@ $K\sqrt{\Reg_E}$. Now use the inscribed cube.
 
 \section{Tier 0C. Counting points at a given Szpiro ratio}\label{local}
 Hindry and Silverman \cite{HS} relate the canonical height to the
-Szpiro ratio. Petsche \cite[Proposition~7 and Theorem~2]{Pet}
+Szpiro ratio. Petsche \cite[Lemma~4, Proposition~8 and Theorem~2]{Pet}
 obtains polynomial dependence over number fields. Over $\Q$ we
-partition at the real place and retain the Fourier modes divisible
-by each multiplicative component order. This gives a translated
-ball estimate without a logarithmic loss in the count.
+partition at infinity and at the additive primes above $2$ and $3$.
+At other additive primes we combine the contribution of pairs
+in one component with that of the Tate parameters when $j$ is
+nonintegral. This keeps the original points in the variance identity.
 
 \begin{theorem}\label{height}
 Put $\sigma=\sigma_E$. For $0<\eta<1$, every closed ball
 in the norm $\|P\|^2=H_{\SB}(P)$ of squared radius
 \begin{equation}\label{ball}
- R^2=\frac{\eta h}{1728\sigma}
+ R^2=\frac{\eta h}{12\sigma}
  \quad\text{contains at most}\quad
  K=\frac{400\sigma^2}{1-\eta}
  \quad\text{classes modulo torsion}.
@@ -380,23 +390,23 @@ in the norm $\|P\|^2=H_{\SB}(P)$ of squared radius
 For positive rank,
 \begin{align}
  \Reg_E&\ge \frac{v_r^2}{K^2}
-              \left(\frac{\eta h}{1728\sigma}\right)^r ,\label{fullball}\\
- \mu_E&\ge\frac{h}{1728\sigma(800\sigma^2)^2},\qquad
+              \left(\frac{\eta h}{12\sigma}\right)^r ,\label{fullball}\\
+ \mu_E&\ge\frac{h}{12\sigma(800\sigma^2)^2},\qquad
  \Reg_E\ge\frac1{(800\sigma^2)^2}
-               \left(\frac{h}{864\sigma r}\right)^r .\label{reglower}
+               \left(\frac{h}{6\sigma r}\right)^r .\label{reglower}
 \end{align}
 These conclusions remain valid with any larger $\sigma$.
 \end{theorem}
 In particular \eqref{reglower} implies
 $\Reg_E\ge(c_\sigma h/r)^r$ with
-$c_\sigma=1/(864\sigma(800\sigma^2)^2)$. More precisely, for any
+$c_\sigma=1/(6\sigma(800\sigma^2)^2)$. More precisely, for any
 $T>0$ the unconditional cancellation inequality is
 \[
- \frac{T^r}{\Reg_E}\le (800\sigma^2)^2(864\sigma rT/h)^r
+ \frac{T^r}{\Reg_E}\le (800\sigma^2)^2(6\sigma rT/h)^r
  \qquad(r\ge1).
 \]
 The direct count incurs the factor $(800\sigma^2)^2$ only once.
-The best $\eta$ in \eqref{fullball} is $r/(r+2)$, by maximizing
+For $r\ge1$ the best $\eta$ in \eqref{fullball} is $r/(r+2)$, by maximizing
 $\eta^r(1-\eta)^2$.
 
 \subsection{Normalization at all places}
@@ -415,6 +425,9 @@ $II,III,IV,I_n^*,IV^*,III^*,II^*$ have geometric component
 orders $1,2,3,4,3,2,1$, respectively, including $n=0$.
 These orders count the multiplicity-one components. The rational
 component quotient injects into the geometric one by reduction.
+For $p\ge5$ the additive types in the listed order have $f_p=2$
+and $m_p=2,3,4,n+6,8,9,10$, respectively
+\cite[Table~C.15.1]{AEC}. We use no tame valuation table at $2$ or $3$.
 
 Unless otherwise specified, all pointwise local height formulas
 and all duplication and uniqueness arguments in this subsection
@@ -516,69 +529,78 @@ $Y$ by $c^3$ and $\Delta$ by $c^{12}$ the correction in
 \eqref{dup} is unchanged. The naive heights change by a bounded
 amount, so uniqueness identifies \eqref{tate} with our function.
 
-At a split multiplicative prime choose $0\le b<1$. Tate
-uniformization gives $v_p(q)=m_p$ by the expansion of $j$
-and $v_p(c_4)=0$. Every product factor after $1-u$ is a unit,
-and $|1-u|_p\le1$. In the nonsplit case the two tangent directions
-at the node are defined over the quadratic residue extension, so
-the unramified quadratic extension splits the reduction. Extend
-the absolute value with $|p|=p^{-1}$. The limit defining $g_p$
-on rational points is unchanged, and $v_p(q)=m_p$ still holds.
-There is no degree multiplier. Since multiplication of parameters
-adds their valuations modulo $m_p$, in both cases we have for all
-$k\ge1$ and nontorsion $Q$
+At a finite place extend $|p|=p^{-1}$ to any finite extension.
+The limit defining $g_p$ on rational points is unchanged.
+The proofs of \eqref{smooth} and uniqueness apply over the
+extension with the extended absolute value, without a degree
+factor. Thus for integral $j$ we have $\lambda_p\ge0$ by passing
+to good reduction \cite[Proposition~VII.5.5]{AEC}.
+
+For nonintegral $j$ put $d=-v_p(j)=m_p-3v_p(c_4)>0$.
+The Tate parameter $q\in\Q_p$ has $v_p(q)=d$ by the expansion
+of $j$. Take $0\le b<1$ over the splitting field. Every product
+factor after $1-u$ is a unit and $|1-u|_p\le1$. Hence
 \begin{equation}\label{mult}
- \lambda_p(kQ)\ge \tfrac{m_p}2 B_2(\{k\theta_p\})\log p,
- \qquad \theta_p=v_p(u(Q))/m_p\pmod1 .
+ \lambda_p(P)\ge \tfrac d2 B_2(\{\theta_p(P)\})\log p,
+ \qquad \theta_p(P)=v_p(u(P))/d\pmod1 .
 \end{equation}
-Here $\{x\}$ denotes fractional part. Inverting the parameter
-does not affect the periodic Bernoulli function.
+Here $\{x\}$ denotes fractional part. The angle is a homomorphism,
+defined also at the identity. In multiplicative reduction $d=m_p$
+and the splitting field is unramified, so the angles lie in
+$m_p^{-1}\Z/\Z$. For additive reduction with nonintegral $j$
+the splitting field is quadratic and the norm of $u(P)$ for
+$P\in E(\Q_p)$ lies in $q^\Z$ by \cite[Theorem~C.14.1(d)]{AEC}.
+Thus $2v_p(u(P))\in d\Z$ and only $0,1/2$ can occur.
 
 \subsection{A partition at the real place}
 Use the reduced $\tau$ of Section~\ref{real} and write points as
 $z=\alpha+\beta\tau$ modulo $\Z+\tau\Z$, with $u=e^{2\pi iz}$,
-$q=e^{2\pi i\tau}$ and $t=2\pi\Im\tau\ge\pi\sqrt3>5$.
-Partition the half-open unit square of coefficient pairs into
-$20^2$ squares of side $1/20$.
+$q=e^{2\pi i\tau}$ and $t=2\pi\Im\tau\ge\pi\sqrt3>27/5$.
+Take $0\le\beta<1$ and reduce $\Re z$ modulo one to $[0,1)$.
+Partition the square of pairs $(\Re z,\beta)$ into $25$ half-open
+squares of side $1/5$.
 
 \begin{lemma}\label{box}
 A nontorsion difference of two points in one square has
 positive real local height if the points are real.
 \end{lemma}
 \begin{proof}
-By negating the difference if needed, take $|\alpha|\le1/20$,
-$0\le\beta\le1/20$ for its representative. Negation preserves $x$.
-Integration along the segment to $z$ gives
-$|1-u|\le2\pi |z|\le(3\pi+t)/20$. The other factors in
-$\log|\theta(u)|$ contribute at most
-$2e^{-19t/20}/(1-e^{-t})$, by $\log(1+x)\le x$.
-Using $\log|1-u|\le |1-u|-1$ in \eqref{tate} yields
+Negating the difference if necessary leaves $x$ unchanged
+and gives $|\Re z|\le1/5$, $0\le\beta\le1/5$. Put
+$w=|u|=e^{-t\beta}$. By $\log(1+x)\le x$, the factors after
+$1-u$ in $\log|\theta(u)|$ contribute at most
 \[
- \lambda_\infty\ge \frac t2(1/6-1/20)+1-\frac{3\pi+t}{20}
-                   -\frac{2e^{-19t/20}}{1-e^{-t}}>0.
+ \frac{e^{-t}+e^{-4t/5}}{1-e^{-t}}
+ <\frac{1/220+1/75}{1-1/220}=\frac{59}{3285}<\frac9{500}.
 \]
-Indeed the coefficient of $t$ is $1/120$, $\pi<4$ and
-$e^{19t/20}>e^4>16$.
+Indeed the degree $14$ Taylor sums for $\exp$ at $27/5$ and
+$108/25$ exceed $220$ and $75$. Since
+$\cos(2\pi/5)=(\sqrt5-1)/4>3/10$, we have
+$|1-u|^2\le1+w(w-3/5)$. For $\beta\ge1/10$,
+$w\le e^{-27/50}<3/5$, so $\log|1-u|\le0$, while
+$tB_2(\beta)/2\ge t/300>9/500$. For $\beta\le1/10$,
+$|1-u|^2\le7/5<e^{7/20}$ and
+$tB_2(\beta)/2\ge23t/600>7/40+9/500$.
+The last two exponential comparisons follow already from the
+quadratic Taylor sums. Now apply \eqref{tate}.
 \end{proof}
 
 \subsection{The finite places and the variance identity}
 The following estimate uses all bad primes at once. The subtraction
 of the diagonal will determine the dependence on $\sigma$ in the count.
 \begin{lemma}\label{energy}
-Let $P_1,\ldots,P_n$ represent distinct classes modulo torsion,
-and set $Q_i=12P_i$. Then
+Let $P_1,\ldots,P_n$ represent distinct classes modulo torsion.
+At each $p\in\{2,3\}$ of additive reduction suppose they lie in
+one coset of $E_0(\Q_p)$. Then
 \begin{equation}\label{finite}
- \sum_{i\ne j}\sum_{p<\infty}\lambda_p(Q_i-Q_j)
+ \sum_{i\ne j}\sum_{p<\infty}\lambda_p(P_i-P_j)
  \ge \frac1{12}\left(n^2 h/\sigma-n\sigma h\right).
 \end{equation}
 The sum uses ordered pairs.
 \end{lemma}
 \begin{proof}
-At a multiplicative prime write $m=m_p$. Under the split
-uniformization over the unramified splitting field, the valuation
-classes of the $Q_i$ give $\theta_i\in m^{-1}\Z/\Z$, including
-the zero class for the identity. The angle for a difference is
-$\theta_i-\theta_j$. Two integrations by parts give the absolutely
+Write $m=m_p$ at a bad prime. For any $\theta_i\in k^{-1}\Z/\Z$
+with $k\ge1$ integral, two integrations by parts give the absolutely
 convergent expansion
 $B_2(\{x\})=\pi^{-2}\sum_{\ell\ge1}\cos(2\pi\ell x)/\ell^2$.
 Including the diagonal for this polynomial only gives
@@ -586,15 +608,36 @@ Including the diagonal for this polynomial only gives
  \sum_{i,j}B_2(\{\theta_i-\theta_j\})
  =\sum_{\ell\ge1}\frac{|\sum_i e^{2\pi i\ell\theta_i}|^2}
                          {\pi^2\ell^2}
- \ge \frac{n^2}{6m^2},
+ \ge \frac{n^2}{6k^2},
 \]
-by keeping the multiples of $m$. Remove $n/6$ and use \eqref{mult}
-to obtain a lower bound $(n^2/m-nm)\log p/12$.
+by keeping the multiples of $k$. Subtract $n/6$ for the diagonal.
+We measure the local sum in units of $(\log p)/12$ and seek
+$n^2 f_p^2/m-nm$. At multiplicative primes use
+$\theta_i=\theta_p(P_i)$, $k=m$ and \eqref{mult} to get
+$n^2/m-nm$, as $f_p=1$. At additive primes $2$ or $3$ the
+coset condition and \eqref{smooth} give $(n^2-n)m$, which
+suffices by $f_p\le m$.
 
-At an additive prime the multiplier $12$ kills the component group.
-Thus \eqref{smooth} gives at least $(n^2-n)m_p\log p/12$.
-Since $f_p\le m_p$ and $f_p=1$ at multiplicative primes, both
-bounds are at least $(n^2 f_p^2/m_p-nm_p)\log p/12$.
+Now assume $p\ge5$ is additive. Among the ordered pairs, at
+least $n^2/c_p-n$ off the diagonal lie in a common component,
+by Cauchy--Schwarz on the $c_p=[E(\Q_p):E_0(\Q_p)]$ cosets.
+Their differences contribute at least $m$ each by \eqref{smooth}.
+If $j$ is integral the rest contribute nonnegatively. The table
+above gives $m^2\ge4c_p$, so $m(n^2/c_p-n)$ suffices.
+
+If $j$ is nonintegral, apply \eqref{mult} to all differences
+off the diagonal with $k=2$. This gives $d(n^2/4-n)$.
+The Bernoulli lower bound per pair in these units is at most
+$d$, since $B_2\le1/6$ on $[0,1]$. Thus for every pair in a
+common component we may add $m-d$ to that lower bound.
+Since $c_p\le4$, the result is at least
+\[
+ d(n^2/4-n)+(m-d)(n^2/4-n)=m(n^2/4-n)
+ \ge 4n^2/m-nm .
+\]
+Here $m=d+3v_p(c_4)\ge4$ since additive reduction forces
+$p\mid c_4$ \cite[Proposition~VII.5.1]{AEC}. In both additive
+cases at $p\ge5$ we used $f_p=2$.
 Good primes contribute nonnegatively. Finally
 \[
  \sum_{p\mid N}\frac{f_p^2}{m_p}\log p
@@ -606,20 +649,22 @@ by Cauchy--Schwarz. This proves \eqref{finite}.
 
 \begin{proof}[Proof of Theorem~\ref{height}]
 Choose one lift of each class in the ball to a rational point.
-Group them by the square of their multiple by $12$.
+Group them by their square at infinity and their component classes
+at $2$ and $3$ whenever additive. There are at most $25\cdot4^2=400$
+groups.
 For a nonempty group of size $n$ let $v_i$ be the original
 lattice vectors and $\bar v$ their mean. By Lemmas~\ref{box}
 and~\ref{energy}, \eqref{sum} and \eqref{norm},
 \begin{align*}
  (n^2h/\sigma-n\sigma h)/12
- &\le\sum_{i\ne j}\hh(Q_i-Q_j)
- =72\sum_{i,j}\|v_i-v_j\|^2\\
- &=144n\sum_i\|v_i-\bar v\|^2\le144n^2R^2.
+ &\le\sum_{i\ne j}\hh(P_i-P_j)
+ =\tfrac12\sum_{i,j}\|v_i-v_j\|^2\\
+ &=n\sum_i\|v_i-\bar v\|^2\le n^2R^2.
 \end{align*}
 The mean minimizes squared distances and the given center has
 cost at most $nR^2$. All differences used for local heights are
 nontorsion, even if one lift is torsion. Substitution gives
-$n(1-\eta)\le\sigma^2$. Summing over the $400$ squares proves
+$n(1-\eta)\le\sigma^2$. Summing over the groups proves
 \eqref{ball}. Lemma~\ref{countvol} now gives \eqref{fullball}
 and at $\eta=1/2$ gives \eqref{reglower}. Increasing $\sigma$
 shrinks the tested radius and weakens each bound.
@@ -653,6 +698,13 @@ For \eqref{choice} we have
  B_T=((\log2)/2+o(1))\frac h{\log h}.
 \end{equation}
 In particular $\rho=o(h)$ and $L_*\ll_\eps N^\eps$.
+For every $T\ge2$, define
+\begin{equation}\label{refine}
+ W_T=32(\log 2)e^{T/2}/T^2,\qquad
+ \widetilde B_T=\frac{h\log2}{T}+4(e^{T/4}-1)+2W_T .
+\end{equation}
+One can also replace $R_T$ by $h/T+W_T$ in \eqref{rank}
+and $B_T$ by $\widetilde B_T$ in \eqref{lead}.
 \end{theorem}
 
 \subsection{Pairing the zeros}
@@ -693,6 +745,10 @@ $G_E(x)>0$ for $x>0$ and $L_*>0$. Every product factor in
 \begin{equation}\label{comparison}
  L_*\le x^{-\rho}A_N^x\Gamma(1+x)L(E,1+x).
 \end{equation}
+The right side is nondecreasing by \eqref{had} and tends to
+its infimum $L_*$ as $x\downarrow0$. Thus optimizing the
+exact comparison requires control of the central singularity
+in the logarithmic estimate.
 For $\Re z>0$ write $F(z)=G_E'(z)/G_E(z)$.
 With ordinates $\gamma$ counted with multiplicity, including
 $\rho$ copies of zero, logarithmic differentiation gives
@@ -715,8 +771,9 @@ by Hasse. At a bad prime there is at most one nonzero reciprocal
 root, of modulus one. Hence
 \begin{equation}\label{coeff}
  |\Lambda_E(n)|\le2\sqrt n\log n,\qquad
- \Lambda_E(n)=0\quad\text{off prime powers}.
+ |\Lambda_E(p^k)|\le2p^{k/2}\log p\quad(k\ge1).
 \end{equation}
+The coefficients vanish off prime powers.
 
 \begin{lemma}\label{formula}
 Let $k$ be real and $C^2$ on $[0,T]$, with $k(T)=0$,
@@ -879,6 +936,55 @@ The explicit bounds also cover bounded $N$. Thus the implied
 constant for $N^\eps$ is independent of both the curve and the
 order of vanishing.
 
+\subsection{Optimizing the bandwidth and keeping the prime weights}
+For fixed $\rho$ the logarithm of the majorant in \eqref{lead}
+has derivative of sign
+\[
+  2T^2e^{T/2}+\rho T-h\log2 .
+\]
+This expression increases strictly. The minimum on $[2,\infty)$
+is at $2$ if $h\log2\le8e+2\rho$, and otherwise at its unique
+zero there. For $R_T$ the corresponding expression is
+$T^2e^{T/2}-h$. These optimizations are independent.
+
+To obtain the bounds with \eqref{refine}, let $a(n)=\log p$ for
+$n=p^k$, $k\ge1$, and zero otherwise. For $x\ge1$ we have
+$S(x)=\sum_{n\le x}a(n)\le 2x\log2$. Indeed, for an integer
+$b\ge2$ the prime powers in $(\lceil b/2\rceil,b]$ contribute
+at most $\log\binom b{\lfloor b/2\rfloor}$ by the factorial
+valuation formula. The binomial coefficient is at most $2^b$
+for even $b$ and $2^{b-1}$ for odd $b$ by symmetry. Induction
+from $S(1)=0$ proves the bound. Partial summation with the
+decreasing weight $g(u)=u^{-1/2}(1-\log u/T)$ gives
+\[
+ P_T=\sum_{2\le n\le e^T}a(n)g(n)
+ \le 2(\log2)\left(1+\int_1^{e^T}g(u)\,du\right)
+ =2(\log2)\left(\frac4T(e^{T/2}-1)-1\right).
+\]
+By \eqref{coeff} the triangle now costs at most $4P_T/T\le W_T$
+in the rank bound.
+
+For the value, retain $w_x k_x(t)$ in the prime sum of
+\eqref{diff} in place of $e^{-xt}$, as permitted by \eqref{ef}.
+For $0<t\le T$ we have
+\[
+ w_x k_x(t)=\frac{e^{-xt}-e^{-x(2T-t)}}{(1+e^{-xT})^2},
+ \qquad
+ \int_0^\infty w_x k_x(t)\,dx
+ \le \frac1t-\frac1{2T-t}\le\frac2t(1-t/T).
+\]
+For $t=\log n\ge T/2$ this costs at most $8P_T/T\le2W_T$
+in total. For $t<T/2$ use the earlier bound
+$2\sum_{2\le n<e^{T/2}}n^{-1/2}\le4(e^{T/4}-1)$.
+All other terms, including the central limit, are unchanged.
+This proves the refinements. In particular, at $T=2\log h$
+for $h\ge e$,
+\begin{equation}\label{second}
+ \rho\le h/T+O(h/T^2),\qquad
+ \widetilde B_T=(h/T)\log2+O(h/T^2)
+\end{equation}
+with absolute constants, since $e^{T/4}=\sqrt h$.
+
 \section{Combining the estimates}\label{assembly}
 \begin{proof}[Proof of Theorem~\ref{intermediate}]
 Use (SB) for finiteness, $\rho=r$ and \eqref{bsd}. Then
@@ -896,56 +1002,64 @@ For the coarser factor $(2T/3)^r$ use \eqref{rank} and
 \subsection{A finite inequality and its rank dependence}
 \begin{proof}[Proof of Theorem~\ref{cancel}]
 In rank zero the determinant and rank factor both equal one.
-For $r\ge1$, \eqref{reglower} immediately gives \eqref{ratio}.
+For $r\ge1$, dividing \eqref{mid} by the bound in \eqref{reglower}
+costs $(800\sigma^2)^2$ just once and gives
+$(2T/3)^r(6\sigma r/h)^r=(4\sigma rT/h)^r$ in \eqref{ratio}.
 For example, if $h\ge e^4$ then \eqref{choice} gives
 $rT/h\le1+4X/(Uh)\le3$. Thus a fully explicit bound for
 $\sigma\le s$ is
 \begin{equation}\label{simple}
  \frac{\sE\,C_E}{p_E H^{1/12}}
- \le (800s^2)^2\exp\left((3+3\log(1728s))X/U\right).
+ \le (800s^2)^2\exp\left((3+3\log(12s))X/U\right).
 \end{equation}
 For the asymptotic constants keep the ball volume in
-\eqref{fullball} and optimize $\eta$. Set $y=rT/h$,
-$M=1728d_0/(2\pi e)$ and, for $r\ge1$,
+\eqref{fullball} and optimize $\eta$. Set $y=rT/h$ and, for $r\ge1$,
 \[
  D_r=\frac{(2\pi e/r)^r}{v_r^2}
         \left(1+\frac2r\right)^r
         \left(\frac{r+2}{2}\right)^2 .
 \]
-The result is the more precise inequality
+Taking $\eta=r/(r+2)$ in \eqref{fullball} and using
+\eqref{lead} gives, with $M=6d_0/(\pi e)$,
 \begin{equation}\label{fine}
  \frac{\sE\, C_E}{p_E H^{1/12}}\le
  e^{B_T}(400\sigma^2)^2D_r(M\sigma y)^r.
 \end{equation}
 Stirling's formula gives $\log D_r=O(\log(2+r))$ with an
 absolute constant, since $v_r^2\sim(2\pi e/r)^r/(\pi r)$.
-Also $d_0>1/(2e)$ by bounding its negative integral by
-$\int_1^\infty\operatorname{sech}^2u\,du<1$.
-Thus $M>1$ and $A=\log(2M)>2$.
+Here $0<M<4/(\pi e)<1/2$ by \eqref{offset}, $\pi>3$ and
+$e>8/3$. We may use $\widetilde B_T$ in \eqref{fine} by Theorem~\ref{analytic}.
 
-Under \eqref{choice}, $y\le1+o(1)$ uniformly by \eqref{rank}.
-The logarithm of the last factor in \eqref{fine} is exactly
+Take $T=2\log h$. By \eqref{second} we have $0\le y\le1+C/T$
+for some absolute $C>0$. The logarithm of the last factor in
+\eqref{fine} is
 \[
- \frac hT\,y\log(M\sigma y),
+ \frac hT\,y\log(M\sigma y)
+ \le \frac hT(1+C/T)\big(\log^+(M\sigma)+C/T\big),
 \]
-where $y\log y$ extends to zero with value zero. For an upper
-bound use $\log y\le o(1)$ for $y>0$ and $\log(M\sigma)>0$.
-Since $4\log\sigma+O(\log(2+r))=o(h/\log h)(1+\log\sigma)$
-uniformly, \eqref{asymp} gives, also in rank zero,
+with continuous value zero on the left at $y=0$. The positive
+part is essential when $M\sigma<1$. Since $p_E\le128/\pi$ and
+$\log(2+r)=O(\log h)$, we can absorb the prefactors into
+$O((1+\log\sigma)h/T^2)$. Thus \eqref{second} gives, using
+Theorem~\ref{intermediate} with \eqref{lead} also in rank zero,
 \begin{equation}\label{variable}
  \log\frac{\sE\,C_E}{H^{1/12}}
- \le (1+o(1))\,\frac{h}{2\log h}\,(A+\log\sigma).
+ \le \frac{h}{2\log h}\left(\log2+\log^+(M\sigma)
+       +O\left(\frac{1+\log\sigma}{\log h}\right)\right).
 \end{equation}
-This proves \eqref{quant}. To treat unrestricted $\sigma$,
+The constant is absolute, giving \eqref{quant}. To treat unrestricted $\sigma$,
 put $l=\log H$ and $t=\log(l/h)$. By \eqref{identity},
 $H\ge864|\Delta|$, so $t\ge\log\sigma\ge0$. Then
 \[
- \frac{h/\log h}{l/\log l}(A+\log\sigma)
- \le e^{-t}(1+t/\log h)(A+t)\le A
+ \log2+\log^+(M\sigma)\le\max(\log2,t),\qquad
+ e^{-t}\max(\log2,t)\le\log2
 \]
-for $\log h\ge2$. Indeed the logarithmic derivative in $t$
-is $-1+1/(\log h+t)+1/(A+t)<0$. This proves \eqref{allheight}
-with no restriction on the growth of the ratio. Bounded
+since $1/e<\log2$. The change of scale from $h/\log h$ to
+$l/\log l$ multiplies the bracket in \eqref{variable} by
+$e^{-t}(1+t/\log h)$. All terms beyond the preceding bound
+are therefore $O(e^{-t}(1+t)^2/\log h)=O(1/\log l)$ uniformly,
+as $\log l/\log h=1+t/\log h\le1+t$ for $\log h\ge1$ and
+$e^{-t}(1+t)^3$ is bounded. This proves \eqref{allheight}. Bounded
 conductor leaves only finitely many classes by Shafarevich
 finiteness \cite{AEC}, so the same asymptotic holds as $H\to\infty$.
 \end{proof}
@@ -955,7 +1069,7 @@ Assume (SB) and (RH), use \eqref{choice} and fix $s\ge1$.
 If $\sigma\le s$ and $h\ge e^4$, then $rT/h\le3$ and
 \eqref{reglower} gives
 \[
- \Reg_E^{-1}\le(800s^2)^2(2592s/T)^r.
+ \Reg_E^{-1}\le(800s^2)^2(18s/T)^r.
 \]
 Along any such sequence with $r\to\infty$ this is smaller than
 $B^{-r}$ eventually for each fixed $B>1$ because $T\to\infty$.
@@ -969,7 +1083,9 @@ the existence of unbounded ranks.
 \end{remark}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Under (MS) with $\delta=6\eps$ we have
+The lower bound $H\ge864|\Delta|$ cannot be used in the
+opposite direction to replace $H$ by $|\Delta|$. We use (MS)
+directly with $\delta=6\eps$ to get
 $H^{1/12}\ll_\eps N^{1/2+\eps/2}$ and $\log H=O_\eps(h)$.
 Apply \eqref{mid} with loss $N^{\eps/2}$. For the product without
 the regulator, \eqref{allheight} has exponential loss
@@ -980,8 +1096,9 @@ All finite Tamagawa indices are at least one.
 
 \section{Scope over number fields}\label{boundary}
 Here is a conditional transfer that specifies the missing inputs.
-Let $A/K$ have dimension $g$, set $m=g[K:\Q]$, and assume the
-leading coefficient, finiteness and rank assertions of \cite{AV}.
+Let $A$ be an abelian variety of dimension $g$ over a number
+field $K$. Set $m=g[K:\Q]$ and assume the leading coefficient,
+finiteness and rank assertions of \cite{AV}.
 Write $b_K(A)$ for the rational torsion order over $K$ and
 $C_K(A)$ for the finite Tamagawa product. Use the absolute
 determinant $R_K(A)$ of the Poincar\'e pairing of the free parts of
@@ -1044,8 +1161,9 @@ varying family. We infer no analogue of \eqref{strong} here.
 
 \appendix
 \section{Source concordance and finite checks}\label{sources}
-The following are one-based inclusive line ranges in the dated
-\texttt{build/main.tex} files of \texttt{openai/math}. Fingerprints
+The following are one-based inclusive line ranges, counting blank
+lines, in the dated \texttt{build/main.tex} files of
+\texttt{openai/math}. Fingerprints
 are SHA-256 prefixes after UTF-8 encoding with LF line endings
 and one terminal LF.
 \begin{center}
@@ -1053,8 +1171,9 @@ and one terminal LF.
 \begin{tabular}{@{}lllp{.40\linewidth}@{}}
 \hline
 Source & Fingerprint & Lines & Use\\ \hline
-\cite{SB} & \texttt{aed04b659489a61b} &184--209&
-All components, $2[0]$, rank, finiteness and \eqref{bsd}.\\
+\cite{SB} & \texttt{aed04b659489a61b} &176--209&
+Finite Euler factors, all real components, $2[0]$, rank,
+finiteness and \eqref{bsd}.\\
 \cite{RH} & \texttt{54f32184eb39b15c} &191--205&
 Completed zeros for $E/\Q$.\\
 \cite{AV} & \texttt{a662cbbd56ad6432} &155--191&
@@ -1063,9 +1182,13 @@ Dual pairing, period and leading term in Section~\ref{boundary}.\\
 Scope of the relative comparison.\\ \hline
 \end{tabular}
 \end{center}
-For comparison see also \cite{SB}, lines 13979--14005 and
-14583--14625, for the squared variable and repeated ordinates.
-Here \eqref{had} is derived under (RH) before any rank identification.
+The theorem labels in table order are \texttt{thm:bsd},
+\texttt{st:1.1}, \texttt{thm:bsd} and \texttt{main:relative}.
+In \cite{SB} the proof of \texttt{cor:ell-product} uses the squared
+variable in lines 13979--14005. The proof of
+\texttt{prop:count-certificate} repeats ordinates according to
+multiplicity in lines 14583--14625. Here we derive \eqref{had}
+under (RH) before any rank identification.
 
 \subsection{Certified period examples}
 The script \texttt{scripts/verify\_certificates.py} uses the
@@ -1107,10 +1230,12 @@ sharpness limits of Proposition~\ref{period}.
 \subsection{Other certificates}
 The checks use integers and rational numbers throughout. They
 test finite component energies including equality for complete
-residue systems, the variance identity, the ball volumes through
+residue systems, the additive estimates, the real partition,
+the variance identity, the ball volume bounds through
 dimension $500$, the determinant normalization, the constants in
 \eqref{ball}, \eqref{reglower}, \eqref{offset} and \eqref{ratio},
-and the majorants for the two analytic tests. They do not
+and the majorants for the two analytic tests, including the
+binomial estimate and the integrated weight. They do not
 evaluate an elliptic $L$-function, certify a rank or verify any of
 the hypotheses.
 

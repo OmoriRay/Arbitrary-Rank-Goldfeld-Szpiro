@@ -3,7 +3,7 @@ message: "Please cite this preprint using the author and version below."
 title: "Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q"
 authors:
   - family-names: "omoriray"
-version: "2.0.0"
+version: "2.0.1"
 date-released: "2026-12-28"
 license: CC-BY-4.0
 keywords:
@@ -15,7 +15,7 @@ keywords:
   - "MSC 2020 11G05"
   - "MSC 2020 11G40"
   - "MSC 2020 11M41"
-abstract: "Assuming strong BSD and elliptic-curve RH, we bound the order of the Tate-Shafarevich group times the finite Tamagawa product by H^(1/12) exp(O(log H / log log H)) uniformly in rank, with no Szpiro restriction. We give explicit rank-dependent estimates, a sharp real-period bound and an unconditional count of small points in translated balls. A bounded Szpiro ratio gives a loss of exp(O(log N / log log N)). Adding modified Szpiro gives the conductor exponent 1/2 + epsilon with max(1, Reg) retained."
+abstract: "Assuming strong BSD and elliptic-curve RH, we bound the order of the Tate-Shafarevich group times the finite Tamagawa product by H^(1/12) exp(((log 2)/2 + o(1)) log H / log log H) uniformly in rank, with no Szpiro restriction. We give explicit rank-dependent estimates, a sharp real-period bound and an unconditional count of small points in translated balls. A bounded Szpiro ratio gives a loss of exp(O(log N / log log N)). Adding modified Szpiro gives the conductor exponent 1/2 + epsilon with max(1, Reg) retained."
 preferred-citation:
   type: unpublished
   title: "Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q"
@@ -23,4 +23,4 @@ preferred-citation:
     - family-names: "omoriray"
   year: 2026
   month: 12
-  notes: "Preprint v2.0.0, December 28, 2026."
+  notes: "Preprint v2.0.1, December 28, 2026."

@@ -1,8 +1,9 @@
 """Exact finite certificates for the paper. Python 3.10+, standard library only."""
 
+import re
 from fractions import Fraction as Q
 from itertools import combinations_with_replacement
-from math import factorial, isqrt
+from math import comb, factorial, isqrt, lcm
 from pathlib import Path
 
 GRID = 1 << 144
@@ -95,24 +96,49 @@ def scaled_period(c4, c6, delta):
 
 
 def check_statements(tex):
-    # Freeze the numerical coefficients actually printed in the estimates.
-    # Ignore TeX line wrapping, but reject a stale manuscript or checker.
+    # Check the signs and factors together. A coefficient alone can recur
+    # in a different bound, or even in the proof of the opposite inequality.
     for term in (
-        r"=2\pi c_\infty H^{-1/12}",
+        r"$L_*$ & $L^{(\rho)}(E,1)/\rho!$",
+        r"L_*=\frac{\Omega_E\Reg_E\,\sE\,C_E}{b_E^2}",
+        r"$H\ll_\delta N^{6+\delta}$",
+        r"H&=|\Delta|\max\{|j|,|j-1728|\}",
+        r"\Omega_E^{-1}<\frac{1}{2\pi c_\infty}H^{1/12}",
+        r"p_E=\frac{b_E^2}{2\pi c_\infty}",
         r"\Reg_E=\Reg_{\SB}(E)=2^r\Reg_{[0]}(E)",
-        r"R^2=\frac{\eta h}{1728\sigma}",
+        r"R^2=\frac{\eta h}{12\sigma}",
         r"K=\frac{400\sigma^2}{1-\eta}",
-        r"\mu_E&\ge\frac{h}{1728\sigma(800\sigma^2)^2}",
-        r"\left(\frac{h}{864\sigma r}\right)^r",
+        r"\Reg_E&\ge\frac{v_r^2}{K^2}\left(\frac{\eta h}{12\sigma}\right)^r",
+        r"\mu_E&\ge\frac{h}{12\sigma(800\sigma^2)^2}",
+        r"\Reg_E\ge\frac1{(800\sigma^2)^2}\left(\frac{h}{6\sigma r}\right)^r",
+        r"\ge\frac1{12}\left(n^2 h/\sigma-n\sigma h\right)",
         r"R_T=\frac hT+2(e^{T/2}-1)",
         r"B_T=\frac{h\log 2}{T}+4(e^{T/2}-1)",
+        r"W_T=32(\log 2)e^{T/2}/T^2",
+        r"\widetilde B_T=\frac{h\log2}{T}+4(e^{T/4}-1)+2W_T",
         r"T=2U-4\log U",
-        r"\frac{h}{T}\log(1+e^{-1})+\frac{2}{T^2}+4(e^{T/2}-1)",
-        r"e^{B_T}(2T/3)^r",
-        r"(800\sigma^2)^2\left(576\sigma\,\frac{rT}{h}\right)^r",
-        r"A=\log(1728d_0/(\pi e))",
-        r"(2592s/T)^r",
-        r"4m(e^{T/2}-1)",
+        r"2T^2e^{T/2}+\rho T-h\log2",
+        r"h\log2\le8e+2\rho",
+        r"\rho&\le R_T,",
+        r"\log L(E,1+a)&\le\frac{h}{T}\log(1+e^{-1})+\frac{2}{T^2}+4(e^{T/2}-1)",
+        r"0<L_*&\le e^{B_T}(d_0 T)^\rho",
+        r"L_*\le x^{-\rho}A_N^x\Gamma(1+x)L(E,1+x)",
+        r"-\rho\,\frac{1-w_x^2}{x}",
+        r"d_0=\tfrac12\exp\left(\int_0^1\frac{\tanh^2 u}{u}\,du"
+        r"-\int_1^\infty\frac{\operatorname{sech}^2u}{u}\,du\right)<\tfrac23",
+        r"\sE\,C_E\Reg_E\le p_E H^{1/12}e^{B_T}(2T/3)^r",
+        r"\frac{\sE\,C_E}{p_E H^{1/12}}\le e^{B_T}(800\sigma^2)^2"
+        r"\left(4\sigma\,\frac{rT}{h}\right)^r",
+        r"M=6d_0/(\pi e)<1/2",
+        r"D_r=\frac{(2\pi e/r)^r}{v_r^2}\left(1+\frac2r\right)^r\left(\frac{r+2}{2}\right)^2",
+        r"\frac{\sE\,C_E}{p_E H^{1/12}}\le e^{B_T}(400\sigma^2)^2D_r(M\sigma y)^r",
+        r"\Reg_E^{-1}\le(800s^2)^2(18s/T)^r",
+        r"\log2+\log^+(Ms)+O_s\left(\frac1{\log h}\right)",
+        r"\log2+\log^+(M\sigma)+O\left(\frac{1+\log\sigma}{\log h}\right)",
+        r"\le\frac{\log H}{2\log\log H}\left(\log2+O\left(\frac1{\log\log H}\right)\right)",
+        r"\sE\,\max\{1,\Reg_E\}\,C_E\ll_\eps N^{1/2+\eps}",
+        r"r&\le h_K/T+2m(e^{T/2}-1)",
+        r"&\le(d_0 T)^r\exp\left(\frac{h_K\log2}{T}+4m(e^{T/2}-1)\right)",
     ):
         assert "".join(term.split()) in tex, f"Check manuscript coefficient in {term}"
     print("PASS manuscript constants match the certificate formulas")
@@ -134,7 +160,7 @@ def check_periods(tex):
         assert Q(value)-error < lo < hi < Q(value)+error
         row = "$" + str(label) + r"\mathrm{a}1$&$" + str(model).replace(" ", "")
         row += "$&$" + delta_tex + "$&" + str(1 + (delta > 0)) + "&" + value
-        assert tex.count(row) == 1, label
+        assert tex.count(row + r"\\") == 1, label
         print(f"PASS {label}a1 scaled period rounds to {value}")
 
     scaled_period(*invariants((0, 0, 0, 0, 1)))
@@ -152,15 +178,21 @@ def check_periods(tex):
 
 
 def check_local_heights():
-    assert all(12 % k == 0 for k in (1, 2, 3, 4))
-    # t >= pi*sqrt(3) > 5. exp(19*t/20) > 16, pi < 4.
-    assert 3*pi_bounds()[0]**2 > 25 and 19*5 > 20*4
-    assert (Q(1, 6)-Q(1, 20))/2 - Q(1, 20) == Q(1, 120)
-    assert 1 - Q(3*4, 20) - Q(2, 16-1) > 0
-    # B2(2b)-4B2(b) and the periodicity correction in the Tate formula.
+    def exp_lower(x, degree):
+        return sum(x**i / factorial(i) for i in range(degree+1))
+
     def bern(x):
         return x*x - x + Q(1, 6)
 
+    t = Q(27, 5)
+    assert 3*pi_bounds()[0]**2 > t*t and (1 + 4*Q(3, 10))**2 < 5
+    assert exp_lower(t, 14) > 220 and exp_lower(4*t/5, 14) > 75
+    tail = (Q(1, 220) + Q(1, 75))/(1-Q(1, 220))
+    assert tail == Q(59, 3285) < Q(9, 500) == t*bern(Q(1, 5))/2
+    assert exp_lower(t/10, 2) > Q(5, 3)
+    assert exp_lower(Q(7, 20), 2) > 1 + (1-Q(3, 5)) == Q(7, 5)
+    assert t*bern(Q(1, 10))/2 == 23*t/600 > Q(7, 40)+Q(9, 500)
+    # B2(2b)-4B2(b) and the periodicity correction in the Tate formula.
     for k in range(-100, 101):
         b = Q(k, 20)
         assert bern(2*b) - 4*bern(b) == 2*b-Q(1, 2)
@@ -183,13 +215,30 @@ def check_local_heights():
                 assert energy(residues, m) >= 0
     for m in range(1, 65):
         assert energy(list(range(m))*2, m) == 0
+
+    # Additive primes >= 5, integral j. The I_n* minimum is at n=0.
+    for m, components in ((2, 1), (3, 2), (4, 3), (6, 4), (8, 3), (9, 2), (10, 1)):
+        assert m*m >= 4*components
+    # Nonintegral j. Independently assign up to four components and two
+    # angles. In twice the units of the proof the bounds are 2m, 2d, -d.
+    for n in range(1, 7):
+        for points in combinations_with_replacement(range(8), n):
+            pairs = [(a, b) for i, a in enumerate(points) for j, b in enumerate(points) if i != j]
+            same = sum(a//2 == b//2 for a, b in pairs)
+            opposite = sum(a//2 != b//2 and a%2 != b%2 for a, b in pairs)
+            other = n*(n-1) - same - opposite
+            assert 4*(same+n) >= n*n
+            for m, d in ((4, 1), (7, 1), (8, 2), (105, 99)):
+                total = 2*m*same + d*(2*other - opposite)
+                assert 2*total >= m*(n*n-4*n)
+                assert m*m*(n*n-4*n) >= 16*n*n - 4*m*m*n
     # Symbolic proxy log weights for both reduction types, including f=m.
     for k in range(1, 33):
         places = [(1, k, 2), (k, k, 3), (2, k+1, 5)]
         h = sum(f*w for f, m, w in places)
         disc = sum(m*w for f, m, w in places)
         assert sum(Q(f*f*w, m) for f, m, w in places)*disc >= h*h
-    print("PASS archimedean box, Tate identities and off-diagonal energy")
+    print("PASS real partition, Tate identities and multiplicative and additive energies")
 
 
 def check_lattices():
@@ -216,7 +265,7 @@ def check_lattices():
         pairs = sum((x-a)**2 + (y-b)**2 for x, y in vectors for a, b in vectors)
         cx, cy = (Q(sum(axis), n) for axis in zip(*vectors))
         variance = sum((x-cx)**2 + (y-cy)**2 for x, y in vectors)
-        assert Q(12**2, 2)*pairs == 144*n*variance
+        assert Q(pairs, 2) == n*variance
         assert variance <= n*max((x-1)**2+(y+1)**2 for x, y in vectors)
     print("PASS determinant normalization and ball volumes r=0..500, variance")
 
@@ -232,9 +281,9 @@ def check_analytic():
     assert integral == Q(1306, 3375)
     assert Q(3, 4)*Q(2, 9) - Q(1, 28) == Q(1, 6)-Q(1, 28)
     assert integral - Q(1, 6) + Q(1, 28) < Q(2, 7) == 2*(Q(4, 3)-1)/(Q(4, 3)+1)
-    # Lower bound d0 > 1/(2e), hence M>1 and log(2M)>2.
-    assert Q(1728, 2*3*2*4*3) > 1
-    assert Q(1728, 2*3*4*3) > 3**2
+    # Upper bound for M and the maximum of t*exp(-t).
+    assert low > Q(8, 3) and 6*Q(2, 3)/(pi_bounds()[0]*low) < Q(1, 2)
+    assert 1/low < Q(2, 3)
     # log(2) >= 2/3, log(4) < 3/2 via e^3 > 16.
     assert 2*(Q(2)-1)/(Q(2)+1) == Q(2, 3)
     assert low**3 > 16 and 2-4*Q(3, 8) == Q(1, 2)
@@ -245,7 +294,9 @@ def check_analytic():
         cosh = (1+z*z)/(2*z)
         for j in range(i, 34):
             v = Q(j, 33)
-            assert 0 <= (v-z*z/v)/(1-z*z) <= v
+            kernel = (v-z*z/v)/(1-z*z)
+            assert 0 <= kernel <= v
+            assert w*kernel == (v-z*z/v)/(1+z)**2
         for j in range(-32, 33):
             c = Q(j, 32)
             ratio = (cosh-c)/(cosh+1)
@@ -256,6 +307,21 @@ def check_analytic():
     for i in range(1025):
         u = Q(i, 1024)
         assert 2*u*(1-u) <= Q(1, 2)
+        if u:
+            weight = 1/u - 1/(2-u)
+            assert 0 <= weight <= 2*(1-u)/u
+            if u >= Q(1, 2):
+                assert 2*weight <= 8*(1-u)
+    # exp(S(b)) = lcm(1,...,b). Check the prime-power divisibility
+    # and both parity cases of the binomial induction for W_T.
+    multiples = [1, 1]
+    for b in range(2, 1025):
+        multiples.append(lcm(multiples[-1], b))
+        factor = multiples[b] // multiples[(b+1)//2]
+        central = comb(b, b//2)
+        assert central % factor == 0
+        assert central <= 2**(b-b%2) and multiples[b] <= 4**b
+    assert 4*2*4 == 32 and 8*2*4 == 2*32
     for n in range(2, 2049):
         lo, _ = root(n)
         _, prev = root(n-1)
@@ -266,35 +332,36 @@ def check_analytic():
             assert 2/t <= 1 and 2/t**2 <= 2*Q(2, 3)/t
             assert 1/t + Q(4, u*u) <= Q(3, u)
             assert 1 + 4*t/(u*u) <= 3  # h >= e^4 gives X/h <= 2
-    print("PASS rank and strip majorants, central residual, d0 and bandwidth")
+    print("PASS rank and strip majorants, central residual, d0, bandwidth and prime weights")
 
 
 def check_combination():
-    assert 16**2 == 2*128 and 12*144 == 1728
-    assert 20**2 == 400 and 400*2 == 800
-    assert Q(2, 3)*864 == 576 and 576*3 == 1728 and 864*3 == 2592
+    assert 16**2 == 2*128 and 5**2*4**2 == 400 and 400*2 == 800
+    assert Q(2, 3)*6 == 4 and 4*3 == 12 and 6*3 == 18
     for sigma in (Q(1), Q(7, 3), Q(6), Q(10**8)):
         h = Q(101, 3)
         for r in (1, 2, 3, 20, 100):
             for eta in (Q(1, 2), Q(r, r+2)):
-                radius2 = eta*h/(1728*sigma)
+                radius2 = eta*h/(12*sigma)
                 count = 400*sigma**2/(1-eta)
                 n = count/400
-                assert (n*n*h/sigma - n*sigma*h)/12 == 144*n*n*radius2
+                assert (n*n*h/sigma - n*sigma*h)/12 == n*n*radius2
                 if eta == Q(1, 2):
-                    assert 2*radius2/count**2 == h/(1728*sigma*(800*sigma**2)**2)
+                    assert 2*radius2/count**2 == h/(12*sigma*(800*sigma**2)**2)
                     reg = (4*radius2/r)**r/count**2
                     t = Q(11, 4)
-                    assert (2*t/3)**r/reg == (800*sigma**2)**2*(576*sigma*r*t/h)**r
+                    assert reg == (h/(6*sigma*r))**r/(800*sigma**2)**2
+                    assert (2*t/3)**r/reg == (800*sigma**2)**2*(4*sigma*r*t/h)**r
                 if eta == Q(r, r+2):
                     assert count**2/eta**r == (400*sigma**2)**2*Q(r+2, 2)**2*Q(r+2, r)**r
-                    # Clear d0, T^r and the exact v_r^2 before comparing (fine).
+                    # Clear d0^r, T^r, v_r^2 and (pi*e)^r in (fine).
                     direct = count**2/radius2**r
-                    optimized = (400*sigma**2)**2*(1728*sigma/h)**r
+                    optimized = (400*sigma**2)**2*(Q(2, r)*6*sigma*r/h)**r
                     assert direct == optimized*Q(r+2, r)**r*Q(r+2, 2)**2
-    # Monotonicity in the change from conductor to height for A, log h >= 2.
+    # Uniform error after changing from conductor to height. The maximum
+    # of (1+t)^3 exp(-t) is at t=2. Bound exp(t) below by a cubic.
     for t in (Q(0), Q(1, 10), Q(1), Q(10**6)):
-        assert -1 + 2/(2+t) <= 0
+        assert (1+t)**3 <= 6*(1+t+t*t/2+t**3/6)
     print("PASS finite regulator, rank cancellation and height normalization")
 
 
@@ -302,7 +369,7 @@ def main():
     if not __debug__:
         raise SystemExit("Assertions required. Disable Python optimization.")
     tex = (Path(__file__).resolve().parents[1] / "paper/main.tex").read_text(encoding="ascii")
-    tex = "".join(tex.split())
+    tex = "".join(re.sub(r"(?<!\\)%.*", "", tex).split())
     check_statements(tex)
     check_periods(tex)
     check_local_heights()

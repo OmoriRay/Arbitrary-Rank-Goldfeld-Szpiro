@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q';
-const version = '2.0.0';
+const version = '2.0.1';
 const date = 'December 28, 2026';
 const isoDate = '2026-12-28';
 const author = 'omoriray';
@@ -155,5 +155,5 @@ assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
 console.log('ASCII, metadata and edition sync passed');
 
 assert.match(metadata.description, /OpenAI Codex.*Section 1\.1/);
-execFileSync('python', ['-E', '-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
+execFileSync('python', ['-I', '-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
 console.log('All checks passed.');

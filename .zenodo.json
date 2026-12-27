@@ -2,14 +2,14 @@
   "title": "Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "publication_date": "2026-12-28",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "Assuming strong BSD and elliptic-curve RH, we bound the order of the Tate-Shafarevich group times the finite Tamagawa product by H^(1/12) exp(O(log H / log log H)) uniformly in rank, with no Szpiro restriction. We give explicit rank-dependent estimates, a sharp real-period bound and an unconditional count of small points in translated balls. A bounded Szpiro ratio gives a loss of exp(O(log N / log log N)). Adding modified Szpiro gives the conductor exponent 1/2 + epsilon with max(1, Reg) retained. omoriray is the sole responsible human author. OpenAI Codex assisted with mathematical development, drafting, review and computational checks. Section 1.1 explains the scope and limitations of this assistance.",
+  "description": "Assuming strong BSD and elliptic-curve RH, we bound the order of the Tate-Shafarevich group times the finite Tamagawa product by H^(1/12) exp(((log 2)/2 + o(1)) log H / log log H) uniformly in rank, with no Szpiro restriction. We give explicit rank-dependent estimates, a sharp real-period bound and an unconditional count of small points in translated balls. A bounded Szpiro ratio gives a loss of exp(O(log N / log log N)). Adding modified Szpiro gives the conductor exponent 1/2 + epsilon with max(1, Reg) retained. omoriray is the sole responsible human author. OpenAI Codex assisted with mathematical development, drafting, review and computational checks. Section 1.1 explains the scope and limitations of this assistance.",
   "license": "cc-by-4.0",
   "keywords": [
     "elliptic curves",
