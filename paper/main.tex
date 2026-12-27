@@ -1,0 +1,974 @@
+\documentclass[11pt,reqno]{amsart}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{microtype}
+\usepackage[hidelinks,unicode,hypertexnames=false]{hyperref}
+\hypersetup{pdftitle={Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q},
+  pdfauthor={omoriray}}
+\setlength{\emergencystretch}{2em}
+\setlength{\textwidth}{5.65in}
+\setlength{\textheight}{8.5in}
+\calclayout
+\raggedbottom
+\setcounter{tocdepth}{1}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{lemma}{Lemma}[section]
+\newtheorem{proposition}[lemma]{Proposition}
+\newtheorem{corollary}[lemma]{Corollary}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\hh}{\widehat h_{[0]}}
+\newcommand{\Reg}{\operatorname{Reg}}
+\newcommand{\Sha}{\mathop{\mathrm{Sha}}\nolimits}
+\newcommand{\tors}{\mathrm{tors}}
+\newcommand{\SB}{\mathrm{SB}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\sE}{\#\Sha(E/\Q)}
+\title[Arbitrary-rank Goldfeld-Szpiro bounds]{Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over $\Q$}
+\author{omoriray}
+\date{December 27, 2026 (v1.0.0)}
+\subjclass[2020]{Primary 11G05, 11G40; Secondary 11M41}
+\keywords{Goldfeld--Szpiro conjecture, elliptic curves, Tate--Shafarevich groups,
+canonical heights, real periods, regulators, explicit formula}
+\begin{document}
+\begin{abstract}
+Let $E/\Q$ have conductor $N$ and minimal invariant height
+$H=\max(|c_4|^3,|c_6|^2)$. Under strong Birch and Swinnerton-Dyer
+and the Riemann hypothesis for $E$, we bound the order of the
+Tate--Shafarevich group times the regulator and the finite Tamagawa
+product by $O_\eps(H^{1/12}N^\eps)$, uniformly in the Mordell--Weil
+rank. A single smoothed explicit formula controls both the rank and a
+value inside the critical strip. If the discriminant-conductor ratio
+is bounded, the regulator absorbs the rank factor, leaving a loss of
+$\exp(O(\log N/\log\log N))$ after division. Modified Szpiro gives
+the exponent $1/2+\eps$ in the conductor, even with the finite
+Tamagawa product and the larger of one and the regulator retained.
+We give unconditional period and lattice estimates and an explicit
+height inequality in terms of the actual discriminant-conductor ratio.
+\end{abstract}
+\maketitle
+\tableofcontents
+\newpage
+
+\section{The rank dependence of the conductor bound}\label{intro}
+In their study of the order of the Tate--Shafarevich group,
+Goldfeld and Szpiro \cite[pp.~71--72]{GS} allow the constant in
+their estimate (1.1) to depend on the Mordell--Weil rank. We ask
+what happens if one constant must work for every elliptic curve
+over $\Q$. In rank zero the leading coefficient is a value and the
+regulator is one. In rank one the leading coefficient is a first
+derivative and one generator determines the regulator. Neither
+description reveals the cost of estimating a derivative of variable
+order. We track that cost before and after division by the regulator.
+
+For comparison, Goldfeld and Lieman \cite[Theorem~1(i)]{GL}
+give effective conditional estimates in ranks at most one with a
+fixed $j$ away from $0$ and $1728$. Their Remark~4 discusses the
+regulator in extensions to higher rank. Here both $j$ and the rank
+vary, and the hypotheses are different. We seek uniformity and
+make no claim of effective constants in the final conductor bound.
+
+\subsection{Methodology and AI Assistance Disclosure}
+% BEGIN_DISCLOSURE
+omoriray directed the project and is solely responsible for the
+mathematics, exposition and supplementary code. OpenAI Codex assisted
+with proof development, drafting, source comparison, internal review
+and numerical checks. The review examined the choice of height, the
+real components, the interchange of zero sums and integrals, and the
+dependence of constants on rank. The program
+\texttt{scripts/verify\_bounds.py} checks finite examples and estimates.
+These checks do not prove the general results. The source comparison
+identifies the hypotheses used here and does not certify the proofs
+of the cited preprints.
+% END_DISCLOSURE
+
+\subsection{Notation and hypotheses}
+Fix a global minimal equation for $E/\Q$, with differential $\omega_E$.
+Write $N=N_E$, $H=H_E$, $\Delta=\Delta_E$ and $j=j_E$.
+We use natural logarithms and put $\log^+0=0$,
+$\log^+x=\max(0,\log x)$ for $x>0$. All estimates are uniform in
+$E$ and in both ranks unless a dependence is displayed.
+There is no conductor one, for instance by modularity and
+$S_2(\mathrm{SL}_2(\Z))=0$.
+
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.66\linewidth}@{}}
+\hline
+Symbol & Meaning\\ \hline
+$H,\ \sigma_E$ & $\max(|c_4|^3,|c_6|^2)$ and $\log|\Delta|/\log N$\\
+$r,\ \rho$ & Mordell--Weil rank and analytic order at $s=1$\\
+$L_*$ & $L^{(\rho)}(E,1)/\rho!$\\
+$\Omega_E,\ c_\infty$ & $\int_{E(\R)}|\omega_E|$ and $\#\pi_0(E(\R))$\\
+$C_E,\ b_E$ & $\prod_{p\mid N}[E(\Q_p):E_0(\Q_p)]$ and $\#E(\Q)_{\tors}$\\
+$\Reg_E$ & Gram determinant for the height of $2[0]$\\
+$X,\ T,\ a$ & $e^2+\log N,\ \log X,\ 1/T$\\ \hline
+\end{tabular}
+\end{center}
+Here $E_0$ denotes nonsingular reduction. We specify three inputs.
+The first two are precisely the assertions used from
+\cite{SB,RH}, with source locations in Appendix~\ref{sources}.
+
+\smallskip
+\noindent\textbf{(SB)} The group $\Sha(E/\Q)$ is finite, $\rho=r$ and
+\begin{equation}\label{bsd}
+ L_*=\frac{\Omega_E\Reg_E\,\sE\,C_E}{b_E^2}.
+\end{equation}
+\noindent\textbf{(RH)} All zeros of
+$\Lambda(E,s)=(\sqrt N/(2\pi))^s\Gamma(s)L(E,s)$ have real part one.
+
+\smallskip
+\noindent\textbf{(MS)} For each $\delta>0$ the modified Szpiro bound
+$H\ll_\delta N^{6+\delta}$ holds uniformly over the family in question.
+
+\smallskip
+We treat these as explicit hypotheses throughout. In particular,
+the analytic argument estimates $\rho$ before making any rank
+identification. The rank and finiteness assertions discussed in
+\cite{BSD,FullSha} are already part of (SB).
+
+\subsection{Results and dependencies}
+\begin{theorem}[Tier 1]\label{main}
+Assume (SB), (RH) and (MS). For every $\eps>0$ we have
+\begin{equation}\label{strong}
+ \sE\,\max\{1,\Reg_E\}\,C_E\ll_\eps N^{1/2+\eps}
+\end{equation}
+uniformly for all ranks $r\ge0$.
+\end{theorem}
+\begin{corollary}[Arbitrary-rank Goldfeld--Szpiro]\label{gs}
+Under the same assumptions, $\sE\ll_\eps N^{1/2+\eps}$.
+\end{corollary}
+
+Two estimates separate the role of the period from that of a
+lower bound for the regulator.
+\begin{theorem}[Intermediate bound]\label{intermediate}
+Under (SB) and (RH) alone,
+\begin{equation}\label{mid}
+ \sE\,\Reg_E\,C_E
+ \le 64\sqrt5\, H^{1/12}T^r\exp(6X/T)
+ \ll_\eps H^{1/12}N^\eps .
+\end{equation}
+\end{theorem}
+\begin{theorem}[Regulator cancellation]\label{cancel}
+Assume (SB) and (RH). On the subfamily $\sigma_E\le\sigma$,
+for any fixed $\sigma\ge1$,
+\begin{equation}\label{quant}
+ \sE\, C_E\ll_\sigma H^{1/12}\exp(O_\sigma(X/T)).
+\end{equation}
+Here $X/T\sim\log N/\log\log N$ as $N\to\infty$.
+\end{theorem}
+
+\begin{center}
+\small
+\textbf{Dependency table}\par\smallskip
+\begin{tabular}{@{}p{.20\linewidth}p{.30\linewidth}p{.43\linewidth}@{}}
+\hline
+Result & Additional assumptions & Output\\ \hline
+Tier 0A & None & All-component period bounds\\
+Tier 0B & None & Regulator in terms of minimum height\\
+Tier 0C & None & Height with parameter $\sigma=\sigma_E$\\
+Analytic & (RH) & Bounds for $\rho$ and $L_*$\\
+Theorem~\ref{intermediate} & (SB), (RH) & Product with full regulator\\
+Theorem~\ref{cancel} & (SB), (RH), $\sigma_E\le\sigma$ & Smaller exponential loss after division\\
+Theorem~\ref{main} & (SB), (RH), (MS) & Conductor bound with $\max(1,\Reg_E)$\\
+\hline
+\end{tabular}
+\end{center}
+
+The restriction on $\sigma_E$ in Theorem~\ref{cancel} fixes a
+parameter across a family. Tier 0C allows the parameter to vary
+curve by curve. No $abc$, discriminant-conductor or modified Szpiro
+estimate enters the deduction of Theorem~\ref{intermediate} from
+its two inputs. This statement concerns the deduction here and
+makes no assertion about the internal dependencies of proofs proposed
+for those inputs.
+
+The distinction between the two arithmetic conditions is visible
+in the identity $H/|\Delta|=\max(|j|,|j-1728|)$. We use the
+discriminant to estimate heights of points, and the larger invariant
+$H$ to estimate the inverse period. Section~\ref{assembly} is the
+only place where we replace $H$ by a power of $N$.
+
+\section{Tier 0A. The minimal real period}\label{real}
+\begin{proposition}\label{period}
+For every elliptic curve over $\Q$,
+\begin{align}
+ H&=|\Delta|\max\{|j|,|j-1728|\},\label{identity}\\
+ \frac{H^{1/12}}{1+\log^+|j|}
+ &\ll\Omega_E^{-1}\le\frac{\sqrt5}{4}H^{1/12}.\label{twosides}
+\end{align}
+The implied constant is absolute.
+\end{proposition}
+\begin{proof}
+Use $c_4^3-c_6^2=1728\Delta$ and $c_4^3=j\Delta$ for
+\eqref{identity}. Complete the square with $Y=2y+a_1x+a_3$
+and increase the old abscissa by $(a_1^2+4a_2)/12$. This gives
+\[
+ Y^2=f(x)=4x^3-g_2x-g_3,\qquad
+ g_2=c_4/12,\quad g_3=c_6/216,\quad \omega_E=dx/Y .
+\]
+No dilation has been made. Put $D=H^{1/6}>0$. For $x\ge D$,
+\[
+ 0<4-\frac1{12}-\frac1{216}
+ \le\frac{f(x)}{x^3}
+ \le4+\frac1{12}+\frac1{216}<5
+\]
+since $|c_4|\le D^2$ and $|c_6|\le D^3$.
+Both signs of $Y$ on this tail lie on the unbounded component
+and join at infinity. Thus
+\begin{equation}\label{tail}
+ \Omega_E\ge2\int_D^\infty\frac{dx}{\sqrt{5x^3}}
+       =\frac4{\sqrt5}H^{-1/12}.
+\end{equation}
+There is one real root when $\Delta<0$ and there are three when
+$\Delta>0$. In the latter case the bounded oval only increases the
+integral. The proof allows $c_4=0$ or $c_6=0$ and requires no lower
+bound on the separation of the roots.
+
+For the reverse estimate let $\Lambda$ be the lattice of periods of
+$\omega_E$. Uniformization with differential $dz$ gives
+$\Lambda=\omega_1(\Z+\tau\Z)$ with $|\Re\tau|\le1/2$, $|\tau|\ge1$
+and $y=\Im\tau\ge\sqrt3/2$ after reduction. Here $\omega_1$ can
+be complex. The lattice is stable under conjugation. For either
+basis vector $v$, $v+\bar v$ is a real period, and at least one
+of these two sums is nonzero. The primitive positive real period
+$\ell$ therefore satisfies $\ell\le2|\omega_1||\tau|$.
+The identity component is $\R/\ell\Z$, and translation preserves
+the absolute differential. Consequently
+\[
+ \Omega_E=c_\infty\ell\le4|\omega_1||\tau|,
+ \qquad c_\infty\in\{1,2\}.
+\]
+The lattice sums $g_2=60\sum_{0\ne v\in\Lambda}v^{-4}$ and
+$g_3=140\sum_{0\ne v\in\Lambda}v^{-6}$ give
+$H\ll|\omega_1|^{-12}$. Indeed $|m+n\tau|^2\ge(m^2+n^2)/2$
+by reduction, so both normalized sums converge uniformly.
+Finally $q=e^{2\pi i\tau}$ satisfies $|q|\le e^{-\pi\sqrt3}$.
+The modular expansion $j=q^{-1}+744+O(q)$ follows from
+$j=E_4^3/(q\prod_{n\ge1}(1-q^n)^{24})$ with
+$E_4=1+240\sum_{n\ge1}n^3q^n/(1-q^n)$
+\cite{AEC,ATAEC}. In particular $|j|\ge e^{2\pi y}/2$ for
+all sufficiently large $y$. On the remaining part of the reduced
+domain $|\tau|$ is bounded. Hence
+$|\tau|\ll1+\log^+|j|$, proving \eqref{twosides}, including the
+range approaching a double root.
+\end{proof}
+
+\begin{remark}
+The logarithm allows for a long real period when a shortest
+reduced period is purely imaginary. Taking the first reduced
+vector itself as the real period would lose this possibility.
+The elementary estimate \eqref{tail} is the side needed for (SB).
+\end{remark}
+
+\section{Tier 0B. Two height conventions and one lattice}\label{lattice}
+Let $h$ be the absolute logarithmic height on $\mathbb P^1$,
+with $h(\infty)=0$. Write $[0]$ for the origin divisor. Since
+$x$ has pole divisor $2[0]$, the canonical heights are
+\begin{equation}\label{norm}
+ \hh(P)=\frac12\lim_{n\to\infty}\frac{h(x(nP))}{n^2},
+ \qquad H_{\SB}(P)=\widehat h_{2[0]}(P)=2\hh(P).
+\end{equation}
+Indeed the canonical height of a symmetric divisor differs from
+a Weil height by a bounded function and scales quadratically
+\cite{AEC}. Applying these properties to $2[0]$ gives the limit
+for all positive integers $n$, including torsion points.
+
+For a quadratic form $q$ we use the pairing
+$B_q(P,Q)=(q(P+Q)-q(P)-q(Q))/2$.
+On an integral basis of $E(\Q)/E(\Q)_{\tors}$ the two Gram
+matrices thus differ by the scalar two. In particular
+\begin{equation}\label{det}
+ \Reg_E=\Reg_{\SB}(E)=2^r\Reg_{[0]}(E).
+\end{equation}
+The Euclidean covolume for $H_{\SB}$ is $\sqrt{\Reg_E}$.
+The empty determinant and covolume both equal one. For $r\ge1$
+put $\mu_E=\min_{P\in E(\Q)\setminus E(\Q)_{\tors}}\hh(P)$.
+Positive definiteness and the Mordell--Weil theorem make this a
+positive minimum.
+
+\begin{proposition}\label{hermite}
+For $r\ge1$ the Hermite constant and the regulator satisfy
+\[
+ \gamma_r\le\frac4\pi\Gamma(1+r/2)^{2/r}\le r,\qquad
+ \Reg_E\ge(2\mu_E/r)^r.
+\]
+\end{proposition}
+\begin{proof}
+For a lattice of covolume $V$ let $s$ be its shortest nonzero
+length. An open ball of radius $s/2$ injects into the torus since
+differences in it have length strictly less than $s$. Thus
+$v_r(s/2)^r\le V$, where $v_r=\pi^{r/2}/\Gamma(1+r/2)$ is the
+volume of the unit ball, obtained by integrating $e^{-\|x\|^2}$
+in polar and Cartesian coordinates. Taking the supremum of
+$s^2/V^{2/r}$ gives $\gamma_r\le4v_r^{-2/r}$. The closed unit ball
+contains $[-1/\sqrt r,1/\sqrt r]^r$, so $v_r\ge(2/\sqrt r)^r$.
+Apply the result with $s^2=2\mu_E$ and $V^2=\Reg_E$.
+\end{proof}
+
+\section{Tier 0C. Heights at a given discriminant-conductor ratio}\label{local}
+The dependence of lower height bounds on the Szpiro ratio goes
+back to Hindry and Silverman \cite{HS}. We give the averaging
+argument with all constants, using only the standard local structure
+of an elliptic curve. In particular we use no numerical constant
+from their height theorem.
+
+\begin{theorem}\label{height}
+Let $\sigma\ge1$ and $\sigma_E\le\sigma$. Put
+\[
+ M=\lceil4\sigma\rceil,\qquad
+ \kappa(\sigma)=\frac1{24M^2(M!)^2(100M)^4}.
+\]
+For every nontorsion $P\in E(\Q)$ one has
+$\hh(P)\ge\kappa(\sigma)\log N$. One may always take
+$\sigma=\sigma_E$.
+\end{theorem}
+
+\subsection{Normalization at all places}
+We detail the local identities to specify the additive constants
+in the argument. Write $|p|_p=p^{-1}$ and use the ordinary real
+absolute value. Let $m_p=v_p(\Delta)$ and $f_p=v_p(N)$.
+By the conductor formula of Ogg, $f_p=m_p+1-n_p$ with $n_p$
+the number of geometric irreducible components of the special
+fiber of the minimal regular model \cite{Ogg,ATAEC}. Thus
+$f_p\le m_p$ even in residue characteristics two and three, so
+$\sigma_E\ge1$. The reduction data we need from the
+Kodaira--N\'eron classification \cite{ATAEC} are as follows.
+Multiplicative type $I_m$ has $f_p=1$, $m=m_p$, and cyclic
+geometric component group of order $m$. The additive types
+$II,III,IV,I_n^*,IV^*,III^*,II^*$ have geometric component
+orders $1,2,3,4,3,2,1$, respectively, including $n=0$.
+These orders count the multiplicity-one components. The rational
+component quotient injects into the geometric one by reduction.
+
+In the original minimal equation put $Y(P)=2y(P)+a_1x(P)+a_3$.
+The discriminant-normalized local N\'eron function for $[0]$ satisfies
+\begin{equation}\label{dup}
+ \lambda_v(2P)=4\lambda_v(P)-\log|Y(P)|_v+
+                 \tfrac14\log|\Delta|_v
+\end{equation}
+for $2P\ne0$, with $\lambda_v(P)-\tfrac12\log^+|x(P)|_v$
+bounded. We give a construction and verify the needed formulas.
+Let $F,G$ be the degree-four homogenizations in $(X,Z)$ of
+\[
+ x^4-b_4x^2-2b_6x-b_8,\qquad
+ 4x^3+b_2x^2+2b_4x+b_6 ,
+\]
+where $b_2=a_1^2+4a_2$, $b_4=2a_4+a_1a_3$,
+$b_6=a_3^2+4a_6$ and $4b_8=b_2b_6-b_4^2$.
+They give $x(2P)=F(x,1)/G(x,1)$ and $G(x,1)=Y^2$.
+For $D=(F,G)$ and the maximum norm put
+\[
+ g_v(W)=\lim_{n\to\infty}4^{-n}\log\|D^n(W)\|_v,\qquad
+ \lambda_v(P)=\tfrac12g_v((x(P),1))-\tfrac1{12}\log|\Delta|_v.
+\]
+Indeed the forms have no common projective zero in characteristic
+zero by nonsingularity. The continuous ratio
+$\|D(W)\|_v/\|W\|_v^4$ is bounded above and away from zero on
+the unit sphere by compactness. Telescoping proves convergence with
+bounded error from $\log\|W\|_v$. Homogeneity gives
+$g_v(cW)=g_v(W)+\log|c|_v$ and $g_v(DW)=4g_v(W)$,
+proving \eqref{dup}. Two such functions with bounded difference
+agree on nontorsion points by iteration.
+
+At a finite place, if $P\in E_0(\Q_p)$, then
+\begin{equation}\label{smooth}
+ \lambda_p(P)=\tfrac12\log^+|x(P)|_p+\tfrac{m_p}{12}\log p.
+\end{equation}
+To see this, scale $(x,1)$ to a primitive pair. At infinity
+$F(1,0)=1$. For integral $x$, $y$ is integral, and if $Y$
+vanishes modulo $p$ then modulo $p$ the numerator reduces to
+$(3x^2+2a_2x+a_4-a_1y)^2$, by the tangent formula
+$F=(3x^2+2a_2x+a_4-a_1y)^2+
+a_1Y(3x^2+2a_2x+a_4-a_1y)-(a_2+2x)Y^2$.
+Smoothness makes this square nonzero. This also proves the
+no-common-zero assertion above over characteristic zero.
+All doubles stay in $E_0$, so the primitive pair stays primitive.
+This proves \eqref{smooth} and gives the naive local height at every
+good prime.
+
+Summing \eqref{dup} over $\Q$ eliminates both logarithms by the
+product formula. The sum differs from $h(x(P))/2$ by $O_E(1)$
+since only the bad primes and infinity contribute errors.
+Evaluate at $2^nP$, divide by $4^n$ and use \eqref{norm} to get
+\begin{equation}\label{sum}
+ \hh(P)=\sum_v\lambda_v(P).
+\end{equation}
+
+\subsection{The product on a Tate parameter}
+We derive the local expression used at infinity and at the
+multiplicative primes. In the complex or Tate uniformization
+$\mathbb G_m/q^\Z$ with $0<|q|<1$ take a representative $u$
+of the point, and set $b=\log|u|/\log|q|$, $t=-\log|q|$.
+Write $B_2(x)=x^2-x+1/6$ and
+\[
+ D_q=\prod_{n\ge1}(1-q^n),\qquad
+ \theta(u)=(1-u)\prod_{n\ge1}(1-q^nu)(1-q^n/u).
+\]
+In the uniformizing differential $du/u$ the discriminant is
+$qD_q^{24}$ and, up to sign,
+\begin{equation}\label{theta}
+ Y(u)=uD_q^6\,\theta(u^2)/\theta(u)^4 .
+\end{equation}
+Here we use the standard complex and Tate uniformizations
+\cite{AEC,ATAEC}. To check \eqref{theta}, the right side is
+$q$-periodic by $\theta(qu)=-u^{-1}\theta(u)$.
+Its simple zeros are the three nonidentity points of order two,
+and its only pole is triple at the identity, as for $Y$.
+The quotient is constant (a regular function on the proper curve,
+or a pole-free periodic Laurent series). The leading term at
+$u=1$ has coefficient $\pm2$ in the parameter
+$1-u$, by $\theta(u)\sim(1-u)D_q^2$ and the leading terms of
+$x$ and $Y$ for $du/u$. This proves the identity up to sign.
+
+Now
+\begin{equation}\label{tate}
+ \lambda(u)=\tfrac t2 B_2(b)-\log|\theta(u)|
+\end{equation}
+is invariant under $u\mapsto qu$. Indeed $B_2(b+1)-B_2(b)=2b$.
+Since $B_2(2b)-4B_2(b)=2b-1/2$, substitution of \eqref{theta}
+gives \eqref{dup} with discriminant $qD_q^{24}$.
+The difference from the naive local height is bounded by the
+simple zero of $\theta$ and double pole of $x$ at the identity
+and compactness away from it. Under a change of equation multiplying
+$Y$ by $c^3$ and $\Delta$ by $c^{12}$ the correction in
+\eqref{dup} is unchanged. The naive heights change by a bounded
+amount, so uniqueness identifies \eqref{tate} with our function.
+
+At a split multiplicative prime choose $0\le b<1$. Tate
+uniformization gives $v_p(q)=m_p$ by the expansion of $j$
+and $v_p(c_4)=0$. Every product factor after $1-u$ is a unit,
+and $|1-u|_p\le1$. In the nonsplit case the two tangent directions
+at the node are defined over the quadratic residue extension, so
+the unramified quadratic extension splits the reduction. Extend
+the absolute value with $|p|=p^{-1}$. The limit defining $g_p$
+on rational points is unchanged, and $v_p(q)=m_p$ still holds.
+There is no degree multiplier. Since multiplication of parameters
+adds their valuations modulo $m_p$, in both cases we have for all
+$k\ge1$ and nontorsion $Q$
+\begin{equation}\label{mult}
+ \lambda_p(kQ)\ge \tfrac{m_p}2 B_2(\{k\theta_p\})\log p,
+ \qquad \theta_p=v_p(u(Q))/m_p\pmod1 .
+\end{equation}
+Here $\{x\}$ denotes fractional part. Inverting the parameter
+does not affect the periodic Bernoulli function.
+
+\subsection{A positive archimedean box}
+\begin{lemma}\label{box}
+For any nontorsion $R\in E(\Q)$ and positive integer $M$ there
+is $1\le d\le(100M)^2$ with $\lambda_\infty(kdR)>0$ for
+$1\le k\le M$.
+\end{lemma}
+\begin{proof}
+Use the reduced $\tau$ of Section~\ref{real}, writing points as
+$z=\alpha+\beta\tau$ modulo $\Z+\tau\Z$, with $u=e^{2\pi iz}$,
+$q=e^{2\pi i\tau}$ and $t=2\pi\Im\tau\ge\pi\sqrt3$.
+Place $0,R,\ldots,(100M)^2R$ in the half-open unit square
+of coefficient pairs modulo one. Partition into $(100M)^2$
+equal squares. A difference $dR$ has both coefficients in
+absolute value at most $1/(100M)$. For each $kdR$ we may thus
+use $|\alpha|,|\beta|\le1/100$ and, by negation if needed,
+$\beta\ge0$. Negation preserves the height since it preserves $x$.
+
+We have $|1-u|\le2\pi|z|\le(3\pi+t)/100$, by integrating
+the exponential along the segment, where its modulus is at most
+one. Hence $\log|1-u|\le(3\pi+t)/100$.
+The remaining logarithms in $\log|\theta(u)|$ are bounded
+above in sum by
+$\sum_{n\ge1}(|q|^{n+\beta}+|q|^{n-\beta})
+ \le2e^{-0.99t}/(1-e^{-t})$.
+The point is nonzero. Equation~\eqref{tate} gives
+\[
+ \lambda_\infty(kdR)\ge
+ \frac t2(1/6-1/100)-\frac{3\pi+t}{100}
+       -\frac{2e^{-0.99t}}{1-e^{-t}}>0 .
+\]
+Indeed the right side increases with $t$ and already exceeds
+$1/5$ at $t=\pi\sqrt3$ (use $t>5$, $\pi<4$ and $e^{4.95}>100$).
+\end{proof}
+
+\subsection{Averaging over the remaining components}
+\begin{lemma}\label{fejer}
+For $w_k=(2/M)(1-k/(M+1))$, $1\le k\le M$, one has
+$w_k>0$, $\sum_k w_k=1$ and, for all $\theta\in\R$,
+\[
+ \sum_{k=1}^M w_k B_2(\{k\theta\})\ge-\frac1{6M}.
+\]
+\end{lemma}
+\begin{proof}
+Sum the arithmetic progression for the mass. Two integrations by
+parts give the absolutely convergent Fourier expansion
+$B_2(\{x\})=\pi^{-2}\sum_{n\ge1}\cos(2\pi nx)/n^2$,
+including at the integers by continuity. For each $n$,
+\[
+ 1+M\sum_k w_k\cos(2\pi nk\theta)
+ =\frac1{M+1}\left|\sum_{\ell=0}^M e^{2\pi i n\ell\theta}\right|^2
+ \ge0 .
+\]
+Sum with weights $1/(\pi^2n^2)$, whose sum is $B_2(0)=1/6$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{height}]
+Apply Lemma~\ref{box} to $R=M!P$ and put $Q=dR$.
+Let $S$ contain exactly the multiplicative primes with $m_p>M$.
+Outside $S$, $M!$ kills the rational component group, since
+$M\ge4$ and the component orders divide $M!$. By
+\eqref{smooth} the contribution outside $S$ at each $kQ$ is at
+least
+\[
+ \frac1{12}\sum_{p\notin S} f_p\log p
+ =\frac1{12}\left(\log N-\sum_{p\in S}\log p\right)
+ \ge\frac1{12}\left(\log N-\frac{\log|\Delta|}{M}\right).
+\]
+Inside $S$, \eqref{mult} and Lemma~\ref{fejer} bound the
+weighted contribution below by
+\[
+ -\frac1{12M}\sum_{p\in S}m_p\log p\ge-\frac{\log|\Delta|}{12M}.
+\]
+These are two distinct losses, one in conductor mass and one in
+the local heights. Adding the positive real contribution in
+\eqref{sum} gives
+\[
+ M^2d^2(M!)^2\hh(P)\ge
+ \sum_k w_k\hh(kQ)
+ \ge\frac{\log N}{12}\left(1-\frac{2\sigma}{M}\right)
+ \ge\frac{\log N}{24}.
+\]
+Use $d\le(100M)^2$ to conclude.
+\end{proof}
+
+\begin{corollary}\label{reglower}
+If $r\ge1$ and $\sigma_E\le\sigma$, then
+$\Reg_E\ge(c_\sigma\log N/r)^r$, where $c_\sigma=2\kappa(\sigma)$.
+\end{corollary}
+\begin{proof}
+Combine Theorem~\ref{height} with Proposition~\ref{hermite}.
+\end{proof}
+
+\section{One explicit formula for the rank and the leading term}\label{analysis}
+In this section assume (RH). No arithmetic rank or leading-term
+formula is required. We keep $\rho$ distinct from $r$.
+\begin{theorem}\label{analytic}
+With $X=e^2+\log N$, $T=\log X$ and $a=1/T$ we have
+\begin{align}
+ \rho&\le10X/T,\label{rank}\\
+ \log L(E,1+a)&\le5X/T,\label{strip}\\
+ L_*&\le T^\rho\exp(6X/T),\qquad
+ \log L_*\le(6+10\log T)X/T.\label{lead}
+\end{align}
+In particular $L_*\ll_\eps N^\eps$ for every $\eps>0$.
+\end{theorem}
+
+\subsection{Pairing the zeros}
+Put $A_N=\sqrt N/(2\pi)$ and
+$G_E(z)=\Lambda(E,1+z)/A_N=A_N^z\Gamma(1+z)L(E,1+z)$.
+By modularity \cite{Wiles,TW,BCDT} the completion is entire of
+order at most one and $G_E(-z)=\pm G_E(z)$. For the growth
+assertion, split the Mellin integral of the weight two newform
+at the fixed point of the Fricke involution. The substitution
+$y\mapsto1/y$ in the scaled variable gives, up to a constant,
+an integral over $y\ge1$ of
+$f(iy/\sqrt N)(y^z\pm y^{-z})\,dy$. Exponential decay bounds its
+maximum on $|z|\le R$ by $O_E(\int_1^\infty e^{-y/A_N}y^R\,dy)$,
+whose logarithm is $O_E(R\log R)$ for $R\ge2$.
+
+The sign is $(-1)^\rho$. Thus $z^{-\rho}\Lambda(E,1+z)=U(z^2)$
+with $U$ entire of order at most $1/2$, by the same bound on the
+circle of radius $R^2$ in the new variable. Under (RH) its zeros
+are precisely $-\tau^2$ for positive ordinates $\tau$, with
+multiplicities $m_E(\tau)$. Genus-zero Hadamard factorization
+gives
+\begin{equation}\label{had}
+ G_E(z)=L_* z^\rho\prod_{\tau>0}
+           (1+z^2/\tau^2)^{m_E(\tau)} .
+\end{equation}
+The constant is determined at zero since $\Gamma(1)=1$.
+There is no residual exponential $e^{Bz}$, as also follows from
+evenness after removing $z^\rho$. This is the product used in
+\cite{SB}, here obtained before invoking (SB).
+The zero count in $|z|\le R$ is $O_E(R\log R)$ by Jensen's
+formula applied after removing the central zero, using radius $2R$.
+In particular $\sum_{\tau>0}m_E(\tau)\log(2+\tau)/\tau^2<\infty$.
+
+There are no noncentral real zeros of the completion by (RH).
+The Euler product is positive far to the right, so by continuity
+$G_E(x)>0$ for $x>0$ and $L_*>0$. Every product factor in
+\eqref{had} is at least one on the real ray. Hence for every $x>0$
+\begin{equation}\label{comparison}
+ L_*\le x^{-\rho}A_N^x\Gamma(1+x)L(E,1+x).
+\end{equation}
+For $\Re z>0$ write $F(z)=G_E'(z)/G_E(z)$.
+With ordinates $\gamma$ counted with multiplicity, including
+$\rho$ copies of zero, logarithmic differentiation gives
+\begin{equation}\label{F}
+ F(z)=\sum_\gamma^{\rm pair}\frac1{z-i\gamma},\qquad
+ F(x)=\sum_\gamma\frac{x}{x^2+\gamma^2}\ge0\quad(x>0).
+\end{equation}
+Pairing $\pm\tau$ gives $2z/(z^2+\tau^2)$, locally normally
+summable. The derivative series converges absolutely on compact
+subsets of the right half-plane.
+
+\subsection{Smoothing and contour interchange}
+Let $\psi=\Gamma'/\Gamma$, $C(z)=\log A_N+\psi(1+z)$ and
+$D(z)=-L'(E,1+z)/L(E,1+z)=C(z)-F(z)$.
+Write $\Lambda_E(n)$ for the coefficients of $-L'/L(E,s)$.
+At a good prime the two local roots have modulus $\sqrt p$
+by Hasse, and at a bad prime there is at most one nonzero root
+of modulus one. Thus
+\[
+ |\Lambda_E(p^k)|\le2p^{k/2}\log p,\qquad
+ \Lambda_E(n)=0\quad\text{off prime powers}.
+\]
+For real $x>0$ define
+\[
+ I(x)=\sum_{2\le n\le X}\frac{\Lambda_E(n)}{n^{1+x}}\log(X/n).
+\]
+The inverse Mellin kernel for $\log^+ y$ gives
+\begin{equation}\label{line}
+ I(x)=\frac1{2\pi i}\int_{\Re w=1}
+             D(x+w)\frac{e^{Tw}}{w^2}\,dw .
+\end{equation}
+Indeed integrate $y^w/w^2$ on this line, closing to the left
+for $y\ge1$ and to the right otherwise. The residue is $\log y$
+on the left and the semicircle contributes $O_y(1/R)$.
+The series is absolutely convergent on the line since the
+$L$-argument has real part $2+x>3/2$ and $|w|^{-2}$ is
+integrable there. In particular we never expand the Euler product
+at $1+a$.
+
+\begin{lemma}\label{formula}
+For all $x>0$ one has
+\begin{equation}\tag{EF}\label{ef}
+ \begin{aligned}
+ I(x)&=T D(x)+D'(x)-Z(x)-V(x),\\
+ Z(x)&=\sum_\gamma\frac{e^{-T(x-i\gamma)}}{(x-i\gamma)^2},
+ &V(x)&=\sum_{n\ge1}\frac{e^{-T(x+n)}}{(x+n)^2}.
+ \end{aligned}
+\end{equation}
+Both residual sums converge absolutely.
+\end{lemma}
+\begin{proof}
+For fixed $\Re b>0$, the integral of
+$e^{Tw}/(w^2(w+b))$ with the measure in \eqref{line} is
+\[
+ K(b)=T/b-1/b^2+e^{-Tb}/b^2.
+\]
+Close to the left with radius greater than $2(|b|+1)$ about
+$1$ and take residues at $0,-b$. The arc is $O_{b,T}(R^{-2})$.
+The integral for a constant one is $T$.
+We apply this calculation termwise to \eqref{F} and to
+\[
+ \psi(1+z)=-\gamma_{\rm Euler}
+       +\sum_{n\ge1}\left(\frac1n-\frac1{n+z}\right).
+\]
+Here are absolute majorants for the grouped terms. Set
+$w=1+iv$, $z=x+w$ and $h=1+x$. For $\tau>4h$ and
+$|v|\le\tau/2$,
+\[
+ \left|\frac1{z-i\tau}+\frac1{z+i\tau}\right|
+       \ll_x (1+|v|)/\tau^2 .
+\]
+Its integral against $dv/(1+v^2)$ on this region is
+$O_x(\log(2+\tau)/\tau^2)$. For $\tau/2<|v|\le2\tau$ use
+$(1+v^2)^{-1}\le4/\tau^2$ and integrate each
+$(h^2+(v\pm\tau)^2)^{-1/2}$ separately, at cost
+$O_x(\log(2+\tau))$ before the weight. Beyond $2\tau$
+each fraction is $O(1/|v|)$. The resulting bounds are summable
+by the zero count above. Finitely many small ordinates cause no
+difficulty. Likewise the $n$th digamma difference has modulus
+$|z|/(n|n+z|)$, at most $O_x((1+|v|)/n^2)$ for $|v|\le n$
+and $O_x(1/n)$ otherwise. Its weighted integral is
+$O_x(\log(2+n)/n^2)$. The exponential on the line has fixed
+modulus $e^T$. These estimates justify both interchanges without
+moving a contour across infinitely many poles at once.
+
+The first two terms of $K$ reconstruct $TD+D'$.
+The last terms enter with minus signs since $D=C-F$ and the
+digamma fractions have negative sign. This gives \eqref{ef}.
+\end{proof}
+
+\subsection{Two uses of the same identity}
+For $0<x\le1$ the digamma series gives
+$C(x)\le\log N/2$ since $\psi(1+x)\le\psi(2)=1-\gamma_{\rm Euler}
+<\log(2\pi)$, and $0<C'(x)\le\sum_{n\ge1}n^{-2}<2$.
+We shall use
+\begin{equation}\label{prime}
+ |I(x)|\le T^2\sqrt X,\qquad
+ \int_a^\infty |I(x)|\,dx\le4T\sqrt X .
+\end{equation}
+Indeed $2\log n\log(X/n)\le T^2/2$ for $n\le X$,
+and $\sum_{2\le n\le X}n^{-1/2}\le2\sqrt X$.
+Integration divides each absolute summand by $\log n$ at $x=a$,
+giving the second estimate.
+
+\begin{proof}[Proof of Theorem~\ref{analytic}]
+For the rank take $x=2/T\le1$ in \eqref{ef} and rearrange.
+\[
+ TF(x)+F'(x)+Z(x)=TC(x)+C'(x)-I(x)-V(x).
+\]
+In the real part of the left side each ordinate contributes at least
+\[
+ \frac{Tx-1-e^{-Tx}}{x^2+\gamma^2}\ge0.
+\]
+This uses the modulus bound on the last two terms for each zero.
+At $\gamma=0$ the exact contribution is
+$(Tx-1+e^{-Tx})/x^2\ge T^2/4$. As $V(x)>0$,
+\[
+ \rho T^2/4\le T(\log N)/2+2+T^2\sqrt X .
+\]
+Since $X=e^T$ and $T\ge2$, one has $T/\sqrt X\le2/e<1$
+and $TX\ge2e^2$. These inequalities give \eqref{rank},
+a bound of the order obtained by Mestre's method \cite{Mestre}.
+In particular $\rho\ll\log N/\log\log N$ as $N\to\infty$.
+
+For the value integrate \eqref{ef} from $a$ to infinity.
+Here $D(x)\to0$ and $L(E,1+x)\to1$ by absolute convergence
+far to the right. The fundamental theorem of calculus gives
+\[
+ T\log L(E,1+a)=\int_a^\infty I(x)\,dx+D(a)
+                     +\int_a^\infty (Z(x)+V(x))\,dx .
+\]
+For the zero contribution, absolute integration gives
+\[
+ \int_a^\infty\sum_\gamma\frac{e^{-Tx}}{x^2+\gamma^2}\,dx
+ \le\frac{e^{-Ta}}{T}\sum_\gamma\frac1{a^2+\gamma^2}
+ =\frac{e^{-Ta}}{aT}F(a).
+\]
+This finite majorant justifies the zero interchange also at the
+integration step. The analogous majorant for $V$ is
+$2e^{-Ta}/T<2$. As $D(a)=C(a)-F(a)$ and
+$e^{-Ta}/(aT)=e^{-1}<1$, the net coefficient of $F(a)\ge0$
+in the upper bound is negative. Hence
+\[
+ T\log L(E,1+a)\le4T\sqrt X+\tfrac12\log N+2\le5X
+\]
+by $T/\sqrt X\le2/e$ and $X\ge e^2$.
+Finally $\Gamma(1+a)\le1$ by log convexity between one and two,
+and $a\log A_N\le X/(2T)$. Equation~\eqref{comparison}
+gives \eqref{lead} using \eqref{strip} and then \eqref{rank}.
+Since $(6+10\log T)/T\to0$ and $X\sim\log N$, the resulting
+bound is $O_\eps(N^\eps)$ with a constant independent of $\rho$.
+\end{proof}
+
+\section{Combining the estimates}\label{assembly}
+\begin{proof}[Proof of Theorem~\ref{intermediate}]
+Mazur's torsion theorem \cite{Mazur,MazurIsog} gives $b_E\le16$.
+Use (SB) to set $\rho=r$ in Theorem~\ref{analytic}.
+Solving \eqref{bsd} for the product and applying \eqref{tail} gives
+\[
+ \sE\,\Reg_E\,C_E=\frac{b_E^2 L_*}{\Omega_E}
+  \le 16^2\frac{\sqrt5}{4}H^{1/12}T^r e^{6X/T}.
+\]
+The real component index has already been integrated into $\Omega_E$.
+Only finite primes occur in $C_E$. The final assertion follows from
+$r\log T\le10X\log T/T$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{cancel}]
+In rank zero $\Reg_E=T^r=1$. For positive rank use
+Corollary~\ref{reglower} before absorbing any powers of $T$.
+Under (SB) and (RH), \eqref{rank} gives $rT\le10X$. Thus
+\begin{equation}\label{ratio}
+ \frac{T^r}{\Reg_E}
+ \le\left(\frac{rT}{c_\sigma\log N}\right)^r
+ \le B_\sigma^r,\qquad
+ B_\sigma=\frac{10}{c_\sigma}\left(1+\frac{e^2}{\log2}\right).
+\end{equation}
+In particular $B_\sigma^r\le\exp(10(\log B_\sigma)X/T)$.
+Substitute into \eqref{mid} to obtain \eqref{quant}. This removes
+the $\log T\sim\log\log\log N$ in the exponent of the separate
+estimate for $L_*$. The rank can grow throughout this argument.
+\end{proof}
+
+\begin{lemma}\label{eventual}
+Under (SB), (RH) and $\sigma_E\le\sigma$, one has
+$\Reg_E\ge1$ for all sufficiently large $N$ in terms of $\sigma$,
+and $\Reg_E^{-1}\ll_\sigma1$ on the entire subfamily.
+\end{lemma}
+\begin{proof}
+For $r\ge1$ the base in Corollary~\ref{reglower} satisfies
+\[
+ \frac{c_\sigma\log N}{r}\ge
+ \frac{c_\sigma T\log N}{10X}\longrightarrow\infty .
+\]
+In rank zero use the empty determinant. For bounded conductor
+the bad primes belong to a fixed finite set, so Shafarevich
+finiteness \cite{AEC} leaves only finitely many $\Q$-isomorphism
+classes. Their regulators are positive. Taking the largest inverse
+among the exceptions gives the claimed uniform bound. This step
+gives no assertion that every small-conductor regulator exceeds one.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{gs}]
+We have $1728|\Delta|\le|c_4|^3+|c_6|^2\le2H$, so
+$|\Delta|\le H/864$. Taking $\delta=1$ in (MS) bounds $\sigma_E$
+by an absolute constant since $\log N\ge\log2$.
+Lemma~\ref{eventual} now gives
+$\max(1,\Reg_E)=\Reg_E\max(1,\Reg_E^{-1})\ll\Reg_E$.
+Use Theorem~\ref{intermediate} with $\eps/2$ in place of $\eps$,
+and (MS) again with $\delta=6\eps$. The result is
+\[
+ \sE\,\max(1,\Reg_E)\,C_E
+ \ll_\eps H^{1/12}N^{\eps/2}
+ \ll_\eps N^{1/2+\eps}.
+\]
+Dropping both factors of size at least one proves the corollary.
+\end{proof}
+
+\newpage
+\appendix
+\section{Source concordance and computational checks}\label{sources}
+The following ranges were checked in the local copies of
+\texttt{build/main.tex} under the dated preprint directories of
+\texttt{openai/math}. Lines are one-based and inclusive. The
+16,442-line (SB) and 47,907-line (RH) texts have SHA-256 prefixes
+\texttt{aed04b659489a61b} and \texttt{54f32184eb39b15c}, respectively,
+with UTF-8 lines joined by LF and one final LF.
+\begin{center}
+\small
+\begin{tabular}{@{}llp{.61\linewidth}@{}}
+\hline
+Source & Lines & Content and use\\ \hline
+\cite{SB} & 184--209 & All real components, finite indices, height
+of $2[0]$, Gram determinant, rank, finiteness and \eqref{bsd}.\\
+\cite{SB} & 671--675 & Positivity on $s>1$ by nonvanishing and
+the sign far to the right.\\
+\cite{SB} & 880--905 & Distinction between zero location and
+central order, followed by the example of conductor 389.\\
+\cite{SB} & 13979--14015 & Even completion, order at most $1/2$
+in the squared variable and genus-zero product.\\
+\cite{SB} & 14583--14625 & Definition of $G$, the coefficient
+$L_*$ and the product with repeated ordinates.\\
+\cite{RH} & 191--205 & Completion, functional equation and
+Theorem 1.1 locating all completed zeros.\\ \hline
+\end{tabular}
+\end{center}
+Only the first and last rows supply hypotheses. In particular the
+integer sampling parameter in the fifth row is distinct from our
+real shift $a$ in \eqref{comparison}.
+
+\subsection{Period computation}
+The program \texttt{scripts/verify\_bounds.py}
+uses the minimal equations indexed by Cremona labels
+$11\mathrm{a}1$, $32\mathrm{a}1$, $37\mathrm{a}1$,
+$389\mathrm{a}1$, $5077\mathrm{a}1$ in \cite{LMFDB}.
+It adds $y^2=x^3+1$ and
+$y^2=x^3-3b^2x+2b^3-1$ with $b=10^6$.
+The last curve has $\Delta=432(4b^3-1)$, $c_4=144b^2$.
+Since $b\equiv1\pmod9$, both $v_2(\Delta)$ and $v_3(\Delta)$
+equal four. Elsewhere a prime dividing $\Delta$ cannot divide $c_4$.
+This proves minimality. Its two close roots test the large-$j$
+range.
+
+For the largest real root $e_1$ of $f$, put $B=3e_1^2-g_2/4>0$.
+The substitution $x=e_1+u^2$ on both branches gives
+\[
+ \frac{\Omega_E}{c_\infty}
+ =2\int_0^\infty\frac{du}{\sqrt{u^4+3e_1u^2+B}}
+ =\frac{\pi}{\operatorname{AGM}
+ (B^{1/4},\sqrt{2\sqrt B+3e_1}/2)} .
+\]
+Indeed $v=u-\sqrt B/u$ transforms the integral to one with
+quadratic factors $v^2+4\sqrt B$ and $v^2+2\sqrt B+3e_1$.
+Evenness and Gauss's arithmetic-geometric mean formula give the
+display. The computation bisects the cubic before iterating the
+mean, with 70 decimal digits of working precision.
+
+\subsection{Other checks}
+The Bernoulli test clears denominators on the grid $j/8192$,
+$0\le j\le8192$, for $4\le M\le40$. The complex product test
+uses 17,600 nonzero points in the box, bounds the omitted tail
+after twelve pairs and tests the lower envelope at the smallest
+$t$. Logarithmic volume comparisons cover $1\le r\le500$.
+The last tests evaluate the majorants in \eqref{prime},
+\eqref{rank}, \eqref{strip}, \eqref{lead} and \eqref{ratio} on
+a logarithmic grid of conductor scales. Apart from the exact
+rational and integer checks these are numerical diagnostics.
+
+\begin{thebibliography}{FullSha}
+\bibitem[BCDT]{BCDT}
+C. Breuil, B. Conrad, F. Diamond and R. Taylor,
+On the modularity of elliptic curves over $\Q$: wild $3$-adic exercises,
+J. Amer. Math. Soc. \textbf{14} (2001), 843--939.
+
+\bibitem[GL]{GL}
+D. Goldfeld and D. Lieman, Effective bounds on the size of the
+Tate-Shafarevich group, Math. Res. Lett. \textbf{3} (1996), 309--318.
+
+\bibitem[GS]{GS}
+D. Goldfeld and L. Szpiro,
+\href{https://www.numdam.org/item/CM_1995__97_1-2_71_0/}{Bounds for the order of the Tate-Shafarevich group},
+Compositio Math. \textbf{97} (1995), 71--87.
+
+\bibitem[HS]{HS}
+M. Hindry and J. H. Silverman,
+The canonical height and integral points on elliptic curves,
+Invent. Math. \textbf{93} (1988), 419--450.
+
+\bibitem[LMFDB]{LMFDB}
+The LMFDB Collaboration,
+\href{https://www.lmfdb.org/EllipticCurve/Q/}{Elliptic curves over
+the rational numbers}, L-functions and Modular Forms Database,
+records by Cremona label.
+
+\bibitem[Ma77]{Mazur}
+B. Mazur, Modular curves and the Eisenstein ideal,
+Publ. Math. IHES \textbf{47} (1977), 33--186.
+
+\bibitem[Ma78]{MazurIsog}
+B. Mazur, Rational isogenies of prime degree
+(with an appendix by D. Goldfeld),
+Invent. Math. \textbf{44} (1978), 129--162.
+
+\bibitem[Me]{Mestre}
+J.-F. Mestre,
+\href{https://www.numdam.org/item/CM_1986__58_2_209_0/}{Formules explicites et minorations de conducteurs de vari\'et\'es alg\'ebriques},
+Compositio Math. \textbf{58} (1986), 209--232.
+
+\bibitem[Og]{Ogg}
+A. P. Ogg, Elliptic curves and wild ramification,
+Amer. J. Math. \textbf{89} (1967), 1--21.
+
+\bibitem[BSD]{BSD}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/On-the-Birch-and-Swinnerton-Dyer-Conjecture-for-elliptic-curves-over-Q-December-19-2026}{On the Birch and Swinnerton-Dyer Conjecture for elliptic curves over $\Q$},
+preprint, December 19, 2026.
+
+\bibitem[FullSha]{FullSha}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/Finiteness-of-Tate-Shafarevich-groups-of-abelian-varieties-over-number-fields-December-19-2026}{Finiteness of Tate--Shafarevich groups of abelian varieties over number fields},
+preprint, December 19, 2026, with correction dated December 25, 2026.
+
+\bibitem[RH]{RH}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-Riemann-hypothesis-for-elliptic-curves-over-Q-and-their-symmetric-powers-December-19-2026}{The Riemann hypothesis for elliptic curves over $\Q$ and their symmetric powers},
+preprint, December 19, 2026.
+
+\bibitem[SB]{SB}
+OpenAI,
+\href{https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026}{The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over $\Q$},
+preprint, December 25, 2026.
+
+\bibitem[AEC]{AEC}
+J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
+second ed., Graduate Texts in Mathematics 106, Springer, 2009.
+
+\bibitem[ATAEC]{ATAEC}
+J. H. Silverman, \emph{Advanced Topics in the Arithmetic of
+Elliptic Curves}, Graduate Texts in Mathematics 151, Springer, 1994.
+
+\bibitem[TW]{TW}
+R. Taylor and A. Wiles, Ring-theoretic properties of certain
+Hecke algebras, Ann. of Math. (2) \textbf{141} (1995), 553--572.
+
+\bibitem[Wi]{Wiles}
+A. Wiles, Modular elliptic curves and Fermat's last theorem,
+Ann. of Math. (2) \textbf{141} (1995), 443--551.
+\end{thebibliography}
+\end{document}

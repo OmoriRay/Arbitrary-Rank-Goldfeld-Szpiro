@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite this preprint using the author and version below."
+title: "Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q"
+authors:
+  - family-names: "omoriray"
+version: "1.0.0"
+date-released: "2026-12-27"
+license: CC-BY-4.0
+keywords:
+  - "elliptic curves"
+  - "Goldfeld-Szpiro conjecture"
+  - "canonical heights"
+  - "regulators"
+  - "Tate-Shafarevich groups"
+  - "MSC 2020 11G05"
+  - "MSC 2020 11G40"
+  - "MSC 2020 11M41"
+abstract: "Assuming strong BSD and elliptic-curve RH, we bound the product of the order of the Tate-Shafarevich group, the regulator and the finite Tamagawa numbers by H^(1/12) N^epsilon, uniformly in rank. A bounded discriminant-conductor ratio allows quantitative cancellation of the rank factor against the regulator. Modified Szpiro gives the Goldfeld-Szpiro exponent 1/2 with an arbitrarily small loss."
+preferred-citation:
+  type: unpublished
+  title: "Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q"
+  authors:
+    - family-names: "omoriray"
+  year: 2026
+  month: 12
+  notes: "Preprint v1.0.0, December 27, 2026."
