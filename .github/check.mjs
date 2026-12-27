@@ -8,8 +8,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q';
-const version = '1.0.0';
-const date = 'December 27, 2026';
+const version = '2.0.0';
+const date = 'December 28, 2026';
+const isoDate = '2026-12-28';
 const author = 'omoriray';
 
 function checkTree(dir) {
@@ -45,7 +46,7 @@ function checkPaper(path) {
   assert.doesNotMatch(src, /check\s*\.\s*mjs|\.github/i, 'Infrastructure in ' + path);
   const tex = src.replaceAll('\r\n', '\n').replace(/(?<!\\)%.*/g, '');
   assert.match(tex, /hypertexnames=false/);
-  assert.match(tex, /scripts\/verify\\_bounds\.py/);
+  assert.match(tex, /scripts\/verify\\_certificates\.py/);
   assert.match(tex, /\\tag\{EF\}/);
   const matches = pattern => Array.from(tex.matchAll(pattern), m => m[1]);
   const labels = matches(/\\label\{([^}]+)\}/g);
@@ -59,7 +60,8 @@ function checkPaper(path) {
   assert.deepEqual(refs.filter(k => !labels.includes(k)), [], 'Undefined references in ' + path);
   assert.deepEqual(cites.filter(k => !keys.includes(k)), [], 'Missing citations in ' + path);
   assert.deepEqual(keys.filter(k => !cites.includes(k)), [], 'Uncited entries in ' + path);
-  for (const key of ['main', 'intermediate', 'cancel', 'period', 'height', 'analytic', 'ef']) {
+  for (const key of ['main', 'intermediate', 'cancel', 'period', 'height', 'analytic', 'ef',
+    'ball', 'fullball', 'fine', 'allheight', 'transfer']) {
     assert(labels.includes(key), 'Missing label ' + key);
   }
   assert.deepEqual(matches(/pdftitle=\{([^}]*)\}/g), [title]);
@@ -108,7 +110,7 @@ function checkPaper(path) {
 const env = {
   ...process.env,
   FONTCONFIG_FILE: join(process.cwd(), '.github/fonts.conf'),
-  SOURCE_DATE_EPOCH: String(Date.parse('2026-12-27T00:00:00Z') / 1000),
+  SOURCE_DATE_EPOCH: String(Date.parse(isoDate + 'T00:00:00Z') / 1000),
 };
 for (const edition of ['main', 'tlms-submission']) {
   const base = 'paper/' + edition;
@@ -132,6 +134,7 @@ assert.equal(journal.source, main.source.replace('\\author{omoriray}',
 const metadata = JSON.parse(read('.zenodo.json'));
 assert.equal(metadata.title, title);
 assert.equal(metadata.version, version);
+assert.equal(metadata.publication_date, isoDate);
 assert.deepEqual(metadata.creators, [{ name: author }]);
 assert(metadata.keywords.includes('Goldfeld-Szpiro conjecture'));
 assert.equal(metadata.license, 'cc-by-4.0');
@@ -143,11 +146,14 @@ assert.equal(readme[6], '**Sole responsible author** ' + author);
 const cff = read('CITATION.cff').replaceAll('\r\n', '\n');
 assert.deepEqual(cff.match(/^ *title:.*$/gm), ['title: "' + title + '"', '  title: "' + title + '"']);
 assert.deepEqual(cff.match(/^ *version:.*$/gm), ['version: "' + version + '"']);
+assert.deepEqual(cff.match(/^date-released:.*$/gm), ['date-released: "' + isoDate + '"']);
+assert.deepEqual(cff.match(/^abstract:.*$/gm), ['abstract: "' + readme[8] + '"']);
+assert(metadata.description.startsWith(readme[8] + ' '));
 assert.deepEqual(cff.match(/^ *notes:.*$/gm), ['  notes: "Preprint v' + version + ', ' + date + '."']);
 assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
   ['authors:\n  - family-names: "' + author + '"\n', '  authors:\n    - family-names: "' + author + '"\n']);
 console.log('ASCII, metadata and edition sync passed');
 
 assert.match(metadata.description, /OpenAI Codex.*Section 1\.1/);
-execFileSync('python', ['-E', '-B', 'scripts/verify_bounds.py'], { stdio: 'inherit' });
+execFileSync('python', ['-E', '-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
 console.log('All checks passed.');
