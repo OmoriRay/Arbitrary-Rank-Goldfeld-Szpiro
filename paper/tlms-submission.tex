@@ -127,7 +127,8 @@ $\Lambda(E,s)=(\sqrt N/(2\pi))^s\Gamma(s)L(E,s)$ have real part one.
 
 \smallskip
 \noindent\textbf{(MS)} For each $\delta>0$ the modified Szpiro bound
-$H\ll_\delta N^{6+\delta}$ holds uniformly over the family in question.
+$H\ll_\delta N^{6+\delta}$ holds uniformly for all elliptic curves
+$E/\Q$.
 
 \smallskip
 We treat these as explicit hypotheses throughout. In particular,
@@ -141,7 +142,7 @@ Assume (SB), (RH) and (MS). For every $\eps>0$ we have
 \begin{equation}\label{strong}
  \sE\,\max\{1,\Reg_E\}\,C_E\ll_\eps N^{1/2+\eps}
 \end{equation}
-uniformly for all ranks $r\ge0$.
+uniformly for all elliptic curves $E/\Q$ and all ranks $r\ge0$.
 \end{theorem}
 \begin{corollary}[Arbitrary-rank Goldfeld--Szpiro]\label{gs}
 Under the same assumptions, $\sE\ll_\eps N^{1/2+\eps}$.
@@ -348,6 +349,11 @@ $II,III,IV,I_n^*,IV^*,III^*,II^*$ have geometric component
 orders $1,2,3,4,3,2,1$, respectively, including $n=0$.
 These orders count the multiplicity-one components. The rational
 component quotient injects into the geometric one by reduction.
+
+Unless otherwise specified, all pointwise local height formulas
+and all duplication and uniqueness arguments in this subsection
+and the next concern nontorsion points $P$. Thus $2^nP\ne0$
+for every $n\ge0$.
 
 In the original minimal equation put $Y(P)=2y(P)+a_1x(P)+a_3$.
 The discriminant-normalized local N\'eron function for $[0]$ satisfies
@@ -810,7 +816,7 @@ gives no assertion that every small-conductor regulator exceeds one.
 \begin{proof}[Proof of Theorem~\ref{main} and Corollary~\ref{gs}]
 We have $1728|\Delta|\le|c_4|^3+|c_6|^2\le2H$, so
 $|\Delta|\le H/864$. Taking $\delta=1$ in (MS) bounds $\sigma_E$
-by an absolute constant since $\log N\ge\log2$.
+by an absolute constant since (MS) is uniform in $E$ and $\log N\ge\log2$.
 Lemma~\ref{eventual} now gives
 $\max(1,\Reg_E)=\Reg_E\max(1,\Reg_E^{-1})\ll\Reg_E$.
 Use Theorem~\ref{intermediate} with $\eps/2$ in place of $\eps$,
@@ -881,14 +887,21 @@ quadratic factors $v^2+4\sqrt B$ and $v^2+2\sqrt B+3e_1$.
 Evenness and Gauss's arithmetic-geometric mean formula give the
 display. The computation bisects the cubic before iterating the
 mean, with 70 decimal digits of working precision.
+For the five labelled curves, covering both signs of $\Delta$,
+the program compares $\Omega_E$ with independent reference values
+to absolute tolerance $10^{-7}$. These values come from midpoint
+quadrature of the quartic integral with $u=s/(1-s)$, including
+the factor $2c_\infty$.
 
 \subsection{Other checks}
 The Bernoulli test clears denominators on the grid $j/8192$,
 $0\le j\le8192$, for $4\le M\le40$. The complex product test
-uses 17,600 nonzero points in the box, bounds the omitted tail
-after twelve pairs and tests the lower envelope at the smallest
-$t$. Logarithmic volume comparisons cover $1\le r\le500$.
-The last tests evaluate the majorants in \eqref{prime},
+makes 17,600 evaluations at nonzero points in the box and
+numerically evaluates the tail majorant after twelve pairs.
+It checks that both the resulting lower bounds and the lower
+envelope at the smallest $t$ exceed $1/5$.
+Logarithmic volume comparisons cover $1\le r\le500$.
+The last tests evaluate the explicit-formula majorants in \eqref{prime},
 \eqref{rank}, \eqref{strip}, \eqref{lead} and \eqref{ratio} on
 a logarithmic grid of conductor scales. Apart from the exact
 rational and integer checks these are numerical diagnostics.

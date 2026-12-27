@@ -52,6 +52,14 @@ def check_periods():
         "j=0": ((0, 0, 0, 0, 1), -432),
         "near-double": ((0, 0, 0, -3*b*b, 2*b**3 - 1), 432*(4*b**3-1)),
     }
+    # Independent midpoint quadrature with u = s/(1-s), 2**17 panels.
+    reference_periods = {
+        "11a1": 1.269209304,
+        "32a1": 2.622057554,
+        "37a1": 5.986917293,
+        "389a1": 4.980425122,
+        "5077a1": 4.151687983,
+    }
     for name, (model, expected) in models.items():
         c4, c6, delta = invariants(model)
         assert delta == expected
@@ -62,7 +70,10 @@ def check_periods():
             assert j > 10**20
             assert all(delta % p**4 == 0 and delta % p**5 != 0 for p in (2, 3))
             assert gcd(delta // (2**4 * 3**4), c4) == 1
-        scaled = period(c4, c6, delta)*height**(1/12)
+        omega = period(c4, c6, delta)
+        if name in reference_periods:
+            assert abs(omega - reference_periods[name]) < 1e-7, (name, omega)
+        scaled = omega*height**(1/12)
         assert scaled >= 4/sqrt(5)
         print(f"PASS {name} Omega*H^(1/12) = {scaled:.9f}")
 
@@ -85,7 +96,7 @@ def check_tate():
     # Lower envelope for all t >= t0, even at the edge of the box.
     bern = 1/6 - .01
     assert bern/2 > .01
-    assert t0*bern/2 - .01*(3*pi + t0) - 2*exp(-.99*t0)/(1-exp(-t0)) > 0
+    assert t0*bern/2 - .01*(3*pi + t0) - 2*exp(-.99*t0)/(1-exp(-t0)) > 0.2
     count = 0
     for y in (sqrt(3)/2, 1, 1.5, 3, 10, 30, 100, 1000):
         t = 2*pi*y
@@ -102,9 +113,9 @@ def check_tate():
                     terms.extend(log(abs(1 - cmath.exp(2j*pi*(n*tau + s*z))))
                                  for n in range(1, 13) for s in (-1, 1))
                     tail = 2*exp(-(13-b)*t)/(1-exp(-t))
-                    assert t*(b*b-b+1/6)/2 - fsum(terms) - tail > 0
+                    assert t*(b*b-b+1/6)/2 - fsum(terms) - tail > 0.2
                     count += 1
-    print(f"PASS Tate product, {count} points plus tail and envelope")
+    print(f"PASS Tate product, {count:,} evaluations plus tail majorant and envelope")
 
 
 def check_lattices():
@@ -140,7 +151,7 @@ def check_analytic():
             assert r*t/h <= 10*(1 + e**2/log(2)) + 1e-12
             if h >= e**2:
                 assert r*t/h <= 20
-    print("PASS explicit formula, rank, leading term and cancellation, 501 scales")
+    print("PASS explicit-formula majorants, rank, leading term and cancellation")
 
 
 if __name__ == "__main__":
