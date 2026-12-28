@@ -13,6 +13,7 @@
 \newtheorem{theorem}{Theorem}
 \renewcommand{\thetheorem}{\Alph{theorem}}
 \newtheorem{lemma}{Lemma}[section]
+\newtheorem{corollary}[lemma]{Corollary}
 \newtheorem{proposition}[lemma]{Proposition}
 \theoremstyle{remark}
 \newtheorem*{remark}{Remark}
@@ -29,7 +30,7 @@
 \newcommand{\sE}{\#\Sha(E/\Q)}
 \title[Arbitrary-rank Goldfeld-Szpiro bounds]{Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over $\Q$}
 \author{omoriray}
-\date{December 28, 2026 (v2.0.1)}
+\date{December 29, 2026 (v3.0.0)}
 \subjclass[2020]{Primary 11G05, 11G40; Secondary 11M41}
 \keywords{Goldfeld--Szpiro conjecture, elliptic curves, Tate--Shafarevich groups,
 canonical heights, real periods, regulators, explicit formula}
@@ -46,7 +47,8 @@ Tamagawa product $C_E$. Uniformly in rank we have
                 \frac{\log H}{\log\log H}\right).
 \]
 No bound on the Szpiro ratio is required. For bounded
-ratio the exponential loss is $\exp(O(\log N/\log\log N))$.
+ratio the loss is $\exp(O(\log N/\log\log N))$. Up to ratio
+$2.45$ the same leading constant holds on the conductor scale.
 We give finite inequalities before and after division by the regulator,
 retaining the contribution of every central zero. An unconditional
 count of points in translated height balls yields a regulator
@@ -69,16 +71,11 @@ of the same order. We keep the two factors separate until the last
 step. At the scale $r\asymp\log N/\log\log N$ their interaction
 affects even the order of the error in the exponent.
 
-Goldfeld and Lieman \cite[Theorem~1(i), Remark~4]{GL} give effective
-conditional estimates for fixed $j\ne0,1728$ in ranks at most one and
-discuss the role of the regulator. Pham \cite[Theorems~1.3--1.5]{Pham}
-treats ranks zero and one with explicit constants, including the
-period estimate below. We use the same hyperbolic kernel in
-differentiated form, extract the exact central contribution for
-arbitrary multiplicity and combine it with a translated ball count.
-The count uses local energy as in Petsche \cite{Pet} and the
-counting approach to regulators of Autissier, Hindry and Pazuki
-\cite{AHP}. We give the details to exhibit all dimension factors.
+We retain the central contribution in the hyperbolic kernel of
+\cite[Section~3]{Pham} for arbitrary multiplicity. On the arithmetic
+side we integrate a weighted count of small points over all ball
+centers. This allows the bandwidth to depend on the rank after
+division by the regulator.
 
 \subsection{Methodology and AI Assistance Disclosure}
 % BEGIN_DISCLOSURE
@@ -115,7 +112,7 @@ $h,\ T,\ a$ & $\log N$, a free bandwidth $T\ge2$ and the shift $1/T$\\ \hline
 \end{center}
 Here $E_0$ denotes nonsingular reduction. We specify three inputs.
 The first two are precisely the assertions used from
-\cite{SB,RH}, with source locations in Appendix~\ref{sources}.
+\cite[Theorem~1.1]{SB} and \cite[Theorem~1.1]{RH}.
 
 \smallskip
 \noindent\textbf{(SB)} The group $\Sha(E/\Q)$ is finite, $\rho=r$ and
@@ -147,7 +144,7 @@ For a simple finite bound we use
 \begin{equation}\label{choice}
  X=e^4+h,\qquad U=\log X,\qquad T=2U-4\log U.
 \end{equation}
-Here $T\sim2\log\log N$. We also use $T=2\log h$ for the
+Here $T\sim2\log\log N$. We also use a rank-dependent bandwidth for the
 asymptotics in Theorem~\ref{cancel}. All bounds with free $T$
 hold for every $T\ge2$.
 
@@ -166,16 +163,16 @@ by the smaller absolute constant $d_0$ in \eqref{offset}.
 Assume (SB) and (RH). Write $\sigma=\sigma_E$. For $r\ge1$,
 \begin{equation}\label{ratio}
  \frac{\sE\,C_E}{p_E H^{1/12}}
- \le e^{B_T}(800\sigma^2)^2
+ \le e^{B_T}(320\sigma^2)^2
            \left(4\sigma\,\frac{rT}{h}\right)^r .
 \end{equation}
 For $r=0$ the right side can be replaced by $e^{B_T}$.
-Put $M=6d_0/(\pi e)<1/2$, with $d_0$ as in \eqref{offset}.
+Put $M'=3d_0\log2/\pi<0.409$, with $d_0$ as in \eqref{offset}.
 As $N\to\infty$, for each fixed $s\ge1$ we have
 \begin{align}
  \log\frac{\sE\,C_E}{H^{1/12}}
  &\le \frac{h}{2\log h}
-    \left(\log2+\log^+(Ms)+O_s\left(\frac1{\log h}\right)\right)
+    \left(\log2+\log^+(M's)+O_s\left(\frac1{\log h}\right)\right)
     &&(\sigma_E\le s),\label{quant}\\
  \log\frac{\sE\,C_E}{H^{1/12}}
  &\le \frac{\log H}{2\log\log H}
@@ -185,12 +182,44 @@ As $N\to\infty$, for each fixed $s\ge1$ we have
 The constants in the last line are absolute.
 \end{theorem}
 
+\begin{remark}[Conductor threshold]
+Under (SB) and (RH), for $\sigma_E\le1/M'=2.45045\ldots$,
+\eqref{quant} retains the rank-zero leading constant $(\log2)/2$
+on the conductor scale itself. This covers $\sigma_E\le2.45$,
+in particular semistable curves with squarefree minimal
+discriminant, where $|\Delta|=N$. The fixed bandwidth $2\log h$
+gives the smaller threshold $\pi e/(6d_0)=2.30853\ldots$.
+See also Corollary~\ref{decay}.
+\end{remark}
+
 \begin{theorem}[Tier 1, conductor bound]\label{main}
 Assume (SB), (RH) and (MS). For every $\eps>0$,
 \begin{equation}\label{strong}
  \sE\,\max\{1,\Reg_E\}\,C_E\ll_\eps N^{1/2+\eps}
 \end{equation}
 uniformly in $E$ and $r$. In particular $\sE\ll_\eps N^{1/2+\eps}$.
+\end{theorem}
+
+\begin{theorem}[Tier 0, translated balls]\label{height}
+Unconditionally, let $\sigma=\sigma_E$, $R_0^2=h/(12\sigma)$,
+$C_0=160$ and $\Lambda=E(\Q)/E(\Q)_{\tors}$ with squared norm
+$H_{\SB}=2\hh$. For every $x\in\Lambda\otimes\R$,
+\begin{equation}\label{ball}
+ \sum_{v\in\Lambda}\left(1-\frac{\|v-x\|^2}{R_0^2}\right)_+
+ \le C_0\sigma^2 .
+\end{equation}
+Thus every closed ball of squared radius $\eta R_0^2$, $0<\eta<1$,
+contains at most $K=C_0\sigma^2/(1-\eta)$ classes. For $r\ge1$,
+writing $v_r=\pi^{r/2}/\Gamma(1+r/2)$ and
+$\mu_E=\min_{P\text{ nontorsion in }E(\Q)}\hh(P)$, we have
+\begin{align}
+ \Reg_E&\ge\frac{4v_r^2}{(r+2)^2(C_0\sigma^2)^2}
+              \left(\frac{h}{12\sigma}\right)^r ,\label{fullball}\\
+ \mu_E&\ge\frac{8R_0^2}{9(C_0\sigma^2)^2},\qquad
+ \Reg_E\ge\frac1{(320\sigma^2)^2}
+               \left(\frac{h}{6\sigma r}\right)^r .\label{reglower}
+\end{align}
+All these bounds remain valid with any larger $\sigma$.
 \end{theorem}
 
 \noindent\textbf{Scope.}
@@ -203,6 +232,61 @@ uses (SB) to pass to arithmetic quantities. Both \eqref{mid} and
 in this deduction. Only Theorem~\ref{main} uses (MS). We make no
 claim about the internal dependencies of proposed proofs of (SB)
 or (RH), or about effectivity of the constant in \eqref{strong}.
+
+\subsection{Comparison with previous work}
+Write $S=\sE$ and $F(H)=\log H/\log\log H$. The table distinguishes
+conditional bounds for $S$ from unconditional lattice estimates.
+\begin{center}
+\small
+\begin{tabular}{@{}lp{.60\linewidth}@{}}
+\hline
+Source & Scope and quantitative comparison over $\Q$\\ \hline
+Goldfeld--Szpiro (1995) \cite{GS} &
+Conductor estimate $S\ll_{r,\eps}N^{1/2+\eps}$ under their
+hypotheses, allowing dependence on rank.\\
+Goldfeld--Lieman (1996) \cite{GL} &
+Fixed $j\ne0,1728$, $r\le1$ under BSD. Theorem~1 gives
+$S\ll_{j,\eps}N^{95/192+\eps}$, with $59/120$ in place of
+$95/192$ for CM (unconditional in CM rank zero).\\
+Petsche (2006) \cite{Pet} &
+At height $\ll h/\sigma$, a count $O(\sigma^2\log(2\sigma))$
+by Proposition~8.\\
+\begin{tabular}[t]{@{}l@{}}Autissier--Hindry--\\Pazuki (2018) \cite{AHP}\end{tabular} &
+For $K$ classes of squared norm at most $R^2$ in a centered
+ball, $\Reg_E\ge (R^2/r)^r/K^2$ (Lemma~3.4).\\
+Pham (Dec.\ 2026) \cite{Pham} &
+Explicit bounds for $r=0,1$, with leading analytic constant
+$(\log2)/2$ (Theorems~1.3--1.5).\\
+Axiom Math (2026) \cite{Ax} &
+Proposition~13.2 gives $S\ll_\eps H^{1/12+\eps}$
+uniformly in rank, using Petsche.\\
+This paper (v3.0.0) &
+$S C_E\le H^{1/12}\exp(((\log2)/2+o(1))F(H))$ in all ranks
+under (SB), (RH). Theorem~\ref{height} is unconditional.\\ \hline
+\end{tabular}
+\end{center}
+
+In detail, Petsche's Theorem~2 gives
+$\mu_E\gg h/(\sigma^5\log^2(2\sigma))$.
+Equation~\eqref{reglower} removes both logarithmic factors.
+Using just that earlier minimum in a determinant bound costs
+$\sigma^{-5r}$ even before logarithms. Combining instead
+\cite[Proposition~8]{Pet} with \cite[Lemma~3.4]{AHP} already gives
+$\Reg_E\gg_r h^r\sigma^{-r-4}/\log^2(2\sigma)$.
+Equation~\eqref{fullball} retains this power, removes the logarithms
+and gives an explicit dimension factor by integrating over all centers.
+
+The independent concurrent preprint of Axiom Math (lead investigator
+Jesse Thorner), dated December 28, 2026 \cite{Ax}, has broader aims.
+Its 64 pages study moments
+and value distribution of $X^{-1/12}S$ and $L(1/2,E)$, with $X$ a
+family cutoff and center $1/2$ in their normalization.
+Their individual height $\max(4|a|^3,27b^2)$ for a primitive short
+model is comparable to $H$. Indeed clearing the minimal invariants
+gives short coefficients $-27c_4,-54c_6$ by scaling by $6$,
+and the subsequent integral simplification divides the scale
+by a divisor of $6$ by minimality. Our focus is the pointwise
+loss and the unconditional lattice estimate.
 
 \section{Tier 0A. The minimal real period}\label{real}
 \begin{proposition}\label{period}
@@ -376,37 +460,6 @@ At other additive primes we combine the contribution of pairs
 in one component with that of the Tate parameters when $j$ is
 nonintegral. This keeps the original points in the variance identity.
 
-\begin{theorem}\label{height}
-Put $\sigma=\sigma_E$. For $0<\eta<1$, every closed ball
-in the norm $\|P\|^2=H_{\SB}(P)$ of squared radius
-\begin{equation}\label{ball}
- R^2=\frac{\eta h}{12\sigma}
- \quad\text{contains at most}\quad
- K=\frac{400\sigma^2}{1-\eta}
- \quad\text{classes modulo torsion}.
-\end{equation}
-For positive rank,
-\begin{align}
- \Reg_E&\ge \frac{v_r^2}{K^2}
-              \left(\frac{\eta h}{12\sigma}\right)^r ,\label{fullball}\\
- \mu_E&\ge\frac{h}{12\sigma(800\sigma^2)^2},\qquad
- \Reg_E\ge\frac1{(800\sigma^2)^2}
-               \left(\frac{h}{6\sigma r}\right)^r .\label{reglower}
-\end{align}
-These conclusions remain valid with any larger $\sigma$.
-\end{theorem}
-In particular \eqref{reglower} implies
-$\Reg_E\ge(c_\sigma h/r)^r$ with
-$c_\sigma=1/(6\sigma(800\sigma^2)^2)$. More precisely, for any
-$T>0$ the unconditional cancellation inequality is
-\[
- \frac{T^r}{\Reg_E}\le (800\sigma^2)^2(6\sigma rT/h)^r
- \qquad(r\ge1).
-\]
-The direct count incurs the factor $(800\sigma^2)^2$ only once.
-For $r\ge1$ the best $\eta$ in \eqref{fullball} is $r/(r+2)$, by maximizing
-$\eta^r(1-\eta)^2$.
-
 \subsection{Normalization at all places}
 We detail the local identities to specify the additive constants
 in the argument. Write $|p|_p=p^{-1}$ and use the ordinary real
@@ -551,19 +604,56 @@ $P\in E(\Q_p)$ lies in $q^\Z$ by \cite[Theorem~C.14.1(d)]{AEC}.
 Thus $2v_p(u(P))\in d\Z$ and only $0,1/2$ can occur.
 
 \subsection{A partition at the real place}
-Use the reduced $\tau$ of Section~\ref{real} and write points as
-$z=\alpha+\beta\tau$ modulo $\Z+\tau\Z$, with $u=e^{2\pi iz}$,
-$q=e^{2\pi i\tau}$ and $t=2\pi\Im\tau\ge\pi\sqrt3>27/5$.
-Take $0\le\beta<1$ and reduce $\Re z$ modulo one to $[0,1)$.
-Partition the square of pairs $(\Re z,\beta)$ into $25$ half-open
-squares of side $1/5$.
+Scale first by the primitive positive real period. The resulting
+lattice has basis $1,s$ with $s=a+iY$, $Y>0$. Indeed the real
+period is primitive in the lattice, and conjugation gives
+$2a\in\Z$, so we may take $a=0$ or $1/2$. A class $w=x+bs$
+is real exactly when $w-\bar w=2bs-2ab$ belongs to the lattice,
+that is, $2b,2ab\in\Z$. Thus $\Delta>0$ corresponds to $a=0$
+and $b=0,1/2$ modulo one, and $\Delta<0$ to $a=1/2$ and $b=0$
+modulo one. The same test works for $a=-1/2$.
+At infinity \eqref{tate} also holds for nonzero torsion points
+by continuity. Indeed the defining series for $g_\infty$ converges
+locally uniformly away from the zero vector by the telescoping
+bound, and nontorsion points are dense.
 
 \begin{lemma}\label{box}
-A nontorsion difference of two points in one square has
-positive real local height if the points are real.
+The least uniform numbers $m_{\R}$ of connected arcs partitioning
+$E(\R)$ so that every nonzero difference within an arc has
+$\lambda_\infty>0$ are ten for $\Delta>0$ and ten for $\Delta<0$.
 \end{lemma}
 \begin{proof}
-Negating the difference if necessary leaves $x$ unchanged
+In reduced coordinates write $w=\omega z$, $z=\alpha+\beta\tau$.
+The following bases give the entire real locus by translating the
+indicated path by $z_0$. Here $0\le x<1$ and $z=z_0+x/\omega$.
+\begin{center}
+\small
+\begin{tabular}{@{}lllll@{}}
+\hline
+$a$ and range & $\omega$ & $\tau$ & $1/\omega$ & $z_0$\\ \hline
+$0,\ Y\ge1$ & $1$ & $iY$ & $1$ & $0,\tau/2$\\
+$0,\ Y<1$ & $-iY$ & $i/Y$ & $\tau$ & $0,1/2$\\
+$1/2,\ Y\ge\sqrt3/2$ & $1$ & $s$ & $1$ & $0$\\
+$1/2,\ 1/(2\sqrt3)\le Y<\sqrt3/2$ & $s$ & $(s-1)/s$ & $1-\tau$ & $0$\\
+$1/2,\ Y<1/(2\sqrt3)$ & $-2iY$ & $1/2+i/(4Y)$ & $2\tau-1$ & $0$\\ \hline
+\end{tabular}
+\end{center}
+In each row $\omega,\omega\tau$ form an integral basis of determinant
+one relative to $1,s$. In the fourth row $|\tau|=1$ and
+$\Re\tau=1-1/(2|s|^2)\in[-1/2,1/2]$. In the last row
+$\omega=1-2s$, $\omega\tau=1-s$. Thus all parameters are reduced.
+On the connected vertical circle the lift in the last row runs through
+two units of $\beta$, with the two halves differing by a real
+half-period modulo the lattice. Replacing a reduced parameter
+of real part $1/2$ by $\tau-1$ changes $2\tau-1$ to $2(\tau-1)+1$
+in the new notation and leaves the path unchanged.
+
+Divide $[0,1)$ into five equal half-open intervals on each of two
+components, or ten on the single component. For a difference use
+the lifts in the table. In the fourth row $|\Re z|\le3/20$, and in every case
+$|\Re z|\le1/5$, $|\beta|\le1/5$. Put $u=e^{2\pi iz}$,
+$q=e^{2\pi i\tau}$ and $t=2\pi\Im\tau\ge\pi\sqrt3>27/5$.
+Negating the difference if necessary preserves its Weierstrass abscissa
 and gives $|\Re z|\le1/5$, $0\le\beta\le1/5$. Put
 $w=|u|=e^{-t\beta}$. By $\log(1+x)\le x$, the factors after
 $1-u$ in $\log|\theta(u)|$ contribute at most
@@ -581,6 +671,23 @@ $|1-u|^2\le7/5<e^{7/20}$ and
 $tB_2(\beta)/2\ge23t/600>7/40+9/500$.
 The last two exponential comparisons follow already from the
 quadratic Taylor sums. Now apply \eqref{tate}.
+
+For necessity take $y^2=x^3-3m^2x+2m^3\pm1$ as $m\to\infty$.
+Both signs of $\Delta$ occur, $|j|\to\infty$ and $c_6<0$.
+Thus $\Im\tau\to\infty$ by compactness on bounded parts of the
+reduced domain. Only the horizontal and vertical cases remain.
+The horizontal case is impossible since the normalized $g_3$
+sum of Section~\ref{real} tends to $280\zeta(6)>0$ by dominated
+convergence and the real scaling preserves its sign.
+Choose an irrational $b$ with $(1-1/\sqrt3)/2<b<2/9$.
+At vertical displacement $\beta=b$, $\Re z=0$, we have
+$B_2(b)<0$ and $\theta(e^{-tb})\to1$ by the product.
+Thus this nontorsion displacement has negative real local height
+for large $m$.
+In the two-component case nine arcs leave one circle covered by
+at most four arcs, one of length at least $1/4>b$ in $x$.
+In the connected case some arc has length at least $1/9>b/2$.
+Either arc realizes the forbidden displacement, proving minimality.
 \end{proof}
 
 \subsection{The finite places and the variance identity}
@@ -646,27 +753,42 @@ by Cauchy--Schwarz. This proves \eqref{finite}.
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{height}]
-Choose one lift of each class in the ball to a rational point.
-Group them by their square at infinity and their component classes
-at $2$ and $3$ whenever additive. There are at most $25\cdot4^2=400$
-groups.
-For a nonempty group of size $n$ let $v_i$ be the original
-lattice vectors and $\bar v$ their mean. By Lemmas~\ref{box}
-and~\ref{energy}, \eqref{sum} and \eqref{norm},
+Choose one rational lift of each class with $\|v-x\|<R_0$.
+Group by arc and, at each additive prime among $2,3$, by component.
+There are at most $10\cdot4^2=C_0$ groups. In a nonempty group
+of size $n$ with mean $\bar v$, Lemmas~\ref{box} and~\ref{energy},
+\eqref{sum} and \eqref{norm} give
 \begin{align*}
  (n^2h/\sigma-n\sigma h)/12
  &\le\sum_{i\ne j}\hh(P_i-P_j)
  =\tfrac12\sum_{i,j}\|v_i-v_j\|^2\\
- &=n\sum_i\|v_i-\bar v\|^2\le n^2R^2.
+ &=n\sum_i\|v_i-\bar v\|^2\le n\sum_i\|v_i-x\|^2 .
 \end{align*}
-The mean minimizes squared distances and the given center has
-cost at most $nR^2$. All differences used for local heights are
-nontorsion, even if one lift is torsion. Substitution gives
-$n(1-\eta)\le\sigma^2$. Summing over the groups proves
-\eqref{ball}. Lemma~\ref{countvol} now gives \eqref{fullball}
-and at $\eta=1/2$ gives \eqref{reglower}. Increasing $\sigma$
-shrinks the tested radius and weakens each bound.
+Every off-diagonal difference is nontorsion. Dividing by $nR_0^2$
+and rearranging gives total weight at most $\sigma^2$ in the group.
+Summation proves \eqref{ball}, including the empty case. Each point
+of the smaller closed ball contributes at least $1-\eta$.
+
+For $r\ge1$ integrate \eqref{ball} over a fundamental parallelepiped.
+Tiling as in Lemma~\ref{countvol} gives
+\[
+ C_0\sigma^2\sqrt{\Reg_E}
+ \ge r v_r\int_0^{R_0}(1-u^2/R_0^2)u^{r-1}\,du
+ =\frac{2v_r R_0^r}{r+2}.
+\]
+Squaring gives \eqref{fullball}. Restrict the sum to multiples of
+a shortest vector and integrate on its line over one period.
+The same calculation in dimension one gives
+$C_0\sigma^2\sqrt{2\mu_E}\ge4R_0/3$.
+Lemma~\ref{countvol} at $\eta=1/2$ gives the simpler determinant
+estimate in \eqref{reglower}. Increasing $\sigma$ decreases the
+weights and weakens the bounds.
 \end{proof}
+
+The unweighted determinant estimate optimizes
+$\eta^r(1-\eta)^2$ at $\eta=r/(r+2)$. Integration improves that
+optimum by $(1+2/r)^r\to e^2$, in addition to the factor
+$(25/10)^2=6.25$ from replacing the square partition.
 
 \section{A uniform analytic estimate under (RH)}\label{analysis}
 Only (RH) is assumed here. We use a triangular test for the
@@ -983,6 +1105,35 @@ for $h\ge e$,
 \end{equation}
 with absolute constants, since $e^{T/4}=\sqrt h$.
 
+\begin{remark}[Number fields]
+Let $A/K$ have dimension $g$, $m=g[K:\Q]$ and rank $r$.
+Assume the rank, finiteness and leading term assertions of
+\cite[Theorem~1.1]{AV}. Write $b_K$ for torsion order, $C_K$ for
+the finite Tamagawa product, $R_K$ for the absolute determinant of
+the Poincar\'e pairing with the dual, and $\Omega_K$ for the full
+period there (including discriminant and finite differential factors).
+Suppose $(\sqrt{\mathcal N}/(2\pi)^m)^s\Gamma(s)^mL(A/K,s)$
+is entire of order at most one, even or odd about $1$, with all
+zeros on $\Re s=1$. Assume $L$ is positive far to the right,
+tends to one there, and $-L'/L$ has an absolutely convergent
+Dirichlet series for $\Re s>3/2$ satisfying \eqref{coeff} with
+$2m$ replacing $2$. For $T\ge2$ and $h_K=\log\mathcal N\ge0$,
+\begin{equation}\label{transfer}
+ \begin{aligned}
+ r&\le h_K/T+2m(e^{T/2}-1),\\
+ \frac{\Omega_K(A) R_K(A)\,\#\Sha(A/K)\, C_K(A)}
+      {b_K(A)b_K(A^\vee)}
+ &\le (d_0 T)^r
+ \exp\left(\frac{h_K\log2}{T}+4m(e^{T/2}-1)\right).
+ \end{aligned}
+\end{equation}
+Indeed Jensen's bound $O_{A,K}(R^{3/2})$ suffices for the paired
+product and \eqref{ef}. The conductor term uses $h_K$, the gamma
+and prime estimates acquire a factor $m$, and the central residual
+is unchanged. This gives no uniform lower bound for the period
+or the dual determinant.
+\end{remark}
+
 \section{Combining the estimates}\label{assembly}
 \begin{proof}[Proof of Theorem~\ref{intermediate}]
 Use (SB) for finiteness, $\rho=r$ and \eqref{bsd}. Then
@@ -1000,56 +1151,71 @@ For the coarser factor $(2T/3)^r$ use \eqref{rank} and
 \subsection{A finite inequality and its rank dependence}
 \begin{proof}[Proof of Theorem~\ref{cancel}]
 In rank zero the determinant and rank factor both equal one.
-For $r\ge1$, dividing \eqref{mid} by the bound in \eqref{reglower}
-costs $(800\sigma^2)^2$ just once and gives
+For $r\ge1$ the simpler bound in \eqref{reglower} gives
 $(2T/3)^r(6\sigma r/h)^r=(4\sigma rT/h)^r$ in \eqref{ratio}.
-For example, if $h\ge e^4$ then \eqref{choice} gives
-$rT/h\le1+4X/(Uh)\le3$. Thus a fully explicit bound for
-$\sigma\le s$ is
-\begin{equation}\label{simple}
- \frac{\sE\,C_E}{p_E H^{1/12}}
- \le (800s^2)^2\exp\left((3+3\log(12s))X/U\right).
-\end{equation}
-For the asymptotic constants keep the ball volume in
-\eqref{fullball} and optimize $\eta$. Set $y=rT/h$ and, for $r\ge1$,
+For the asymptotics divide instead by \eqref{fullball} and use
+\eqref{lead}. With $M=6d_0/(\pi e)$ and
 \[
- D_r=\frac{(2\pi e/r)^r}{v_r^2}
-        \left(1+\frac2r\right)^r
-        \left(\frac{r+2}{2}\right)^2 .
+ D_r=\frac{(2\pi e/r)^r}{v_r^2}\left(\frac{r+2}{2}\right)^2
 \]
-Taking $\eta=r/(r+2)$ in \eqref{fullball} and using
-\eqref{lead} gives, with $M=6d_0/(\pi e)$,
+we obtain
 \begin{equation}\label{fine}
  \frac{\sE\, C_E}{p_E H^{1/12}}\le
- e^{B_T}(400\sigma^2)^2D_r(M\sigma y)^r.
+ \exp(\widetilde B_T)(C_0\sigma^2)^2 D_r(M\sigma rT/h)^r .
 \end{equation}
-Stirling's formula gives $\log D_r=O(\log(2+r))$ with an
-absolute constant, since $v_r^2\sim(2\pi e/r)^r/(\pi r)$.
-Here $0<M<4/(\pi e)<1/2$ by \eqref{offset}, $\pi>3$ and
-$e>8/3$. We may use $\widetilde B_T$ in \eqref{fine} by Theorem~\ref{analytic}.
+Indeed $(2\pi e/r)M r=12d_0$.
+Stirling's formula gives $v_r^2\sim(2\pi e/r)^r/(\pi r)$,
+hence $\log D_r=O(\log(2+r))$ absolutely.
 
-Take $T=2\log h$. By \eqref{second} we have $0\le y\le1+C/T$
-for some absolute $C>0$. The logarithm of the last factor in
-\eqref{fine} is
+Let $L=2\log h$, $b=\log2$ and $y=rL/h$.
+Use \eqref{second} at $L$ independently of the value estimate,
+so $0\le y\le1+O(1/L)$. For positive rank choose
 \[
- \frac hT\,y\log(M\sigma y)
- \le \frac hT(1+C/T)\big(\log^+(M\sigma)+C/T\big),
+ T=\min(L,hb/r),\qquad rT/h=\min(y,b).
 \]
-with continuous value zero on the left at $y=0$. The positive
-part is essential when $M\sigma<1$. Since $p_E\le128/\pi$ and
-$\log(2+r)=O(\log h)$, we can absorb the prefactors into
-$O((1+\log\sigma)h/T^2)$. Thus \eqref{second} gives, using
-Theorem~\ref{intermediate} with \eqref{lead} also in rank zero,
+For rank zero take $T=L$. In either case $bL/2\le T\le L$
+for sufficiently large $h$, so $T\ge2$,
+$e^{T/2}\le h$ and $e^{T/4}\le\sqrt h$.
+Thus $\widetilde B_T=hb/T+O(h/L^2)$ uniformly.
+The logarithms of the prefactors in \eqref{fine} cost at most
+$O(\log h+\log\sigma)$ using Mazur's bound.
+Consequently, with the rank-zero case supplied by \eqref{lead},
+\[
+ \log\frac{\sE\,C_E}{H^{1/12}}
+ \le\frac hL\left(F_\sigma(y)+
+ O\left(\frac{1+\log\sigma}{L}\right)\right),
+\]
+where
+\[
+ F_\sigma(y)=
+ \begin{cases}
+ b+y\log(M\sigma y),&0\le y\le b,\\
+ y\log(2M'\sigma),&y\ge b.
+ \end{cases}
+\]
+Here $2M'=ebM$ and $0\log0=0$. The first branch is convex with
+endpoint values $b$ and $b\log(2M'\sigma)$. The second is linear.
+If $\log(2M'\sigma)\le0$ it is nonpositive. Otherwise the rank
+bound gives an upper bound $(1+O(1/L))\log(2M'\sigma)$.
+Thus the main term is at most
+$\max(b,\log(2M'\sigma))=b+\log^+(M'\sigma)$ up to the stated
+error, since $0<M'<1/2$ by Appendix~\ref{sources}. We obtain
 \begin{equation}\label{variable}
  \log\frac{\sE\,C_E}{H^{1/12}}
- \le \frac{h}{2\log h}\left(\log2+\log^+(M\sigma)
+ \le \frac{h}{2\log h}\left(\log2+\log^+(M'\sigma)
        +O\left(\frac{1+\log\sigma}{\log h}\right)\right).
 \end{equation}
-The constant is absolute, giving \eqref{quant}. To treat unrestricted $\sigma$,
+The constant is absolute, giving \eqref{quant}. For comparison,
+keeping $T=L$ gives the convex function $b+y\log(M\sigma y)$
+throughout. Its maximum on $[0,1]$ is $b+\log^+(M\sigma)$.
+Extending to $1+O(1/L)$ costs $O((1+\log\sigma)/L)$ by the
+derivative near one.
+
+To treat unrestricted $\sigma$,
 put $l=\log H$ and $t=\log(l/h)$. By \eqref{identity},
 $H\ge864|\Delta|$, so $t\ge\log\sigma\ge0$. Then
 \[
- \log2+\log^+(M\sigma)\le\max(\log2,t),\qquad
+ \log2+\log^+(M'\sigma)\le\max(\log2,t),\qquad
  e^{-t}\max(\log2,t)\le\log2
 \]
 since $1/e<\log2$. The change of scale from $h/\log h$ to
@@ -1062,23 +1228,21 @@ conductor leaves only finitely many classes by Shafarevich
 finiteness \cite{AEC}, so the same asymptotic holds as $H\to\infty$.
 \end{proof}
 
-\begin{remark}[What is saved at high rank]
-Assume (SB) and (RH), use \eqref{choice} and fix $s\ge1$.
-If $\sigma\le s$ and $h\ge e^4$, then $rT/h\le3$ and
-\eqref{reglower} gives
+\begin{corollary}[High-rank exponential decay]\label{decay}
+Assume (SB) and (RH). If $\sigma_E\le1.1$ and
+$r\ge((\log2)/2)h/\log h$, then for sufficiently large $N$,
 \[
- \Reg_E^{-1}\le(800s^2)^2(18s/T)^r.
+ \sE\,C_E\le H^{1/12}\exp(-r/10).
 \]
-Along any such sequence with $r\to\infty$ this is smaller than
-$B^{-r}$ eventually for each fixed $B>1$ because $T\to\infty$.
-This super-exponential saving compares the bound after division
-with the one retaining the regulator. After including $(2T/3)^r$,
-\eqref{ratio} still gives a super-exponential factor when
-$r\to\infty$ and $r=o(h/T)$. For $r\asymp h/T$ it gives only
-$\exp(O_s(r))$ as an upper bound on the combined factor.
-In neither case does this assert decay of the entire bound or
-the existence of unbounded ranks.
-\end{remark}
+This makes no assertion that infinitely many such curves exist.
+\end{corollary}
+\begin{proof}
+Here $y\ge b$, so the second branch above bounds the logarithm
+of the normalized product by $r\log(2.2M')+O(r/L)$, with absolute
+error constant since $h/L\le r/b$. By Appendix~\ref{sources},
+$2.2M'<2.2(0.409)<0.9$ and $\log(0.9)<-1/10$.
+The strict gap absorbs the error.
+\end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
 The lower bound $H\ge864|\Delta|$ cannot be used in the
@@ -1092,104 +1256,10 @@ Taking the larger of the two estimates proves \eqref{strong}.
 All finite Tamagawa indices are at least one.
 \end{proof}
 
-\section{Scope over number fields}\label{boundary}
-Here is a conditional transfer that specifies the missing inputs.
-Let $A$ be an abelian variety of dimension $g$ over a number
-field $K$. Set $m=g[K:\Q]$ and assume the leading coefficient,
-finiteness and rank assertions of \cite{AV}.
-Write $b_K(A)$ for the rational torsion order over $K$ and
-$C_K(A)$ for the finite Tamagawa product. Use the absolute
-determinant $R_K(A)$ of the Poincar\'e pairing of the free parts of
-$A(K)$ and $A^\vee(K)$, summed over $K$. With $\omega$ an invariant
-top form and $\omega_v$ local N\'eron generators, the period is
-\[
- \Omega_K(A)=|D_K|^{-g/2}
-  \prod_{v\mid\infty}\int_{A(K_v)}|\omega|_v
-  \prod_{v\nmid\infty}|\omega/\omega_v|_v .
-\]
-Here $D_K$ is the field discriminant. Include all real components,
-use twice Lebesgue area per complex coordinate and square the
-complex coefficient modulus. Normalize finite uniformizers by
-$q_v^{-1}$ for residue cardinality $q_v$.
-
-\begin{proposition}\label{transfer}
-In addition suppose the completion
-\[
- \left(\sqrt{\mathcal N}/(2\pi)^m\right)^s
-       \Gamma(s)^m L(A/K,s),\qquad \mathcal N\ge1,
-\]
-is entire of order at most one, is even or odd about $1$ and
-has all zeros on $\Re s=1$. Suppose the finite $L$-function
-is real and positive sufficiently far to the right, tends to
-one there and has logarithmic derivative coefficients bounded
-as in \eqref{coeff} with $2m$ in place of $2$ and the same
-absolute convergence half-plane. For $r=\operatorname{rank}A(K)$,
-$T\ge2$ and $h_K=\log\mathcal N$, we have
-\begin{align*}
- r&\le h_K/T+2m(e^{T/2}-1),\\
- \frac{\Omega_K(A) R_K(A)\,\#\Sha(A/K)\, C_K(A)}
-      {b_K(A)b_K(A^\vee)}
- &\le (d_0 T)^r
- \exp\left(\frac{h_K\log2}{T}+4m(e^{T/2}-1)\right).
-\end{align*}
-\end{proposition}
-\begin{proof}
-Order at most one gives a zero count $O_{A,K}(R^{3/2})$ by
-Jensen's formula, enough for the weighted zero sum in the proof
-of \eqref{ef}. The symmetry and zero assumptions give the same
-paired factorization. Thus \eqref{ef} holds with
-$C(z)=h_K/2+m(\psi(1+z)-\log(2\pi))$ and the digamma sum
-multiplied by $m$. In both tests the estimates for the gamma
-remainder and the absolute prime sum are multiplied by $m$.
-The central contribution per zero is unchanged. Apply the
-assumed leading coefficient identity of \cite{AV}.
-\end{proof}
-
-This statement includes elliptic curves over number fields under
-the displayed assumptions. It leaves both torsion orders and
-the full period in place. Even for $g=1$ the real integral alone
-does not account for the complex places or the finite differential
-factors. In higher dimension one needs a comparison of the two
-lattices under a polarization, including its index, before using
-a shortest-vector estimate. The relative central volume assertion
-of \cite{SACIII} compares geometrically isogenous products over
-$\Q$ of equal rank with common choices. Such a comparison supplies
-no absolute lower bound for a minimum height or a period in a
-varying family. We infer no analogue of \eqref{strong} here.
-
 \appendix
-\section{Source concordance and finite checks}\label{sources}
-The following are one-based inclusive line ranges, counting blank
-lines, in the dated \texttt{build/main.tex} files of
-\texttt{openai/math}. Fingerprints
-are SHA-256 prefixes after UTF-8 encoding with LF line endings
-and one terminal LF.
-\begin{center}
-\small
-\begin{tabular}{@{}lllp{.40\linewidth}@{}}
-\hline
-Source & Fingerprint & Lines & Use\\ \hline
-\cite{SB} & \texttt{aed04b659489a61b} &176--209&
-Finite Euler factors, all real components, $2[0]$, rank,
-finiteness and \eqref{bsd}.\\
-\cite{RH} & \texttt{54f32184eb39b15c} &191--205&
-Completed zeros for $E/\Q$.\\
-\cite{AV} & \texttt{a662cbbd56ad6432} &155--191&
-Dual pairing, period and leading term in Section~\ref{boundary}.\\
-\cite{SACIII} & \texttt{5c1d7aac7d2026c6} &280--298&
-Scope of the relative comparison.\\ \hline
-\end{tabular}
-\end{center}
-The theorem labels in table order are \texttt{thm:bsd},
-\texttt{st:1.1}, \texttt{thm:bsd} and \texttt{main:relative}.
-In \cite{SB} the proof of \texttt{cor:ell-product} uses the squared
-variable in lines 13979--14005. The proof of
-\texttt{prop:count-certificate} repeats ordinates according to
-multiplicity in lines 14583--14625. Here we derive \eqref{had}
-under (RH) before any rank identification.
-
+\section{Numerical certificates}\label{sources}
 \subsection{Certified period examples}
-The script \texttt{scripts/verify\_certificates.py} uses the
+The script \texttt{scripts/verify\_bounds.py} uses the
 following models in the order $(a_1,a_2,a_3,a_4,a_6)$.
 The last column is rounded to six decimal places. The labels
 are Cremona labels as in \cite{LMFDB}.
@@ -1225,6 +1295,41 @@ alternating arctangent series in Machin's formula. Additional
 tests cover $j=0$, a nearly double largest root and both
 sharpness limits of Proposition~\ref{period}.
 
+\subsection{Enclosing the bandwidth constants}
+For clarity we give a rational certificate for the threshold.
+Let $f(u)=\tanh^2(u)/u$ with removable value zero. Then
+\[
+ 48d_0=\exp\left(\int_0^{24} f(u)\,du-
+ \int_{24}^\infty\operatorname{sech}^2(u)\,du/u\right).
+\]
+The omitted tail is between zero and $e^{-48}/12$.
+On $|\Im z|\le1$, $|\cosh z|^2=\sinh^2(\Re z)+\cos^2(\Im z)$
+gives $|\tanh z|\le2$ and $|\operatorname{sech}^2z|\le4$.
+Integrating the derivative along $[0,z]$ gives $|f(z)|\le8$.
+On each half-unit interval use the Taylor polynomial through degree
+$35$ at its midpoint $c$. Cauchy's estimate on the unit circle
+bounds the total integrated error by $24\cdot8\cdot4^{-36}/(1-1/4)$.
+
+For reproduction, enclose $a_0=\tanh c$ via $e^{2c}$ and set
+$s_n=\sum_{i=0}^n a_i a_{n-i}$,
+$a_{n+1}=(\mathbf1_{n=0}-s_n)/(n+1)$ and
+$f_n=(s_n-f_{n-1})/c$ with $f_{-1}=0$.
+These are the Taylor recurrences for $\tanh$ and $f$.
+Sum $2f_n4^{-n-1}/(n+1)$ for even $n\le34$ at each midpoint.
+Round interval endpoints outwards to multiples of $2^{-144}$
+after each coefficient. For $0\le x\le48$ enclose $e^x$ by
+the degree 240 sum and add at most $2x^{241}/241!$ for the tail.
+For $\log2$ use $2\sum_{j=0}^{31}3^{-2j-1}/(2j+1)$ with error
+at most $3^{-64}$. With the above bounds for $\pi$ this gives
+\[
+ \begin{aligned}
+ 0.61653399328015&<d_0<0.61653399328016,\\
+ 0.43317553722682&<M<0.43317553722683,\\
+ 0.40808804286563&<M'<0.40808804286564,\\
+ 2.45045160&<1/M'<2.45045161 .
+ \end{aligned}
+\]
+
 \subsection{Other certificates}
 The checks use integers and rational numbers throughout. They
 test finite component energies including equality for complete
@@ -1242,6 +1347,12 @@ the hypotheses.
 P. Autissier, M. Hindry and F. Pazuki,
 \href{https://arxiv.org/abs/1805.03484}{Regulators of elliptic curves},
 arXiv:1805.03484.
+
+\bibitem[Ax]{Ax}
+Axiom Math (Jesse Thorner, lead investigator),
+\href{https://hexagonmath.org/pdf/2612.10077v1}{Moments and value
+distribution of elliptic curve central $L$-values and Tate--Shafarevich
+group orders}, Hexagon preprint 2612.10077v1, December 28, 2026.
 
 \bibitem[BCDT]{BCDT}
 C. Breuil, B. Conrad, F. Diamond and R. Taylor,
@@ -1315,11 +1426,6 @@ preprint, December 19, 2026.
 \bibitem[SB]{SB}
 OpenAI,
 \href{https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026}{The strong Birch and Swinnerton-Dyer conjecture for elliptic curves over $\Q$},
-preprint, December 25, 2026.
-
-\bibitem[SAC-III]{SACIII}
-OpenAI,
-\href{https://github.com/openai/math/tree/main/preprints/Synthetic-arithmetic-cohomology-III-Periods-heights-and-regulators-December-25-2026}{Synthetic arithmetic cohomology III. Periods, heights and regulators},
 preprint, December 25, 2026.
 
 \bibitem[Pet]{Pet}

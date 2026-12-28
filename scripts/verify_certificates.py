@@ -106,11 +106,12 @@ def check_statements(tex):
         r"\Omega_E^{-1}<\frac{1}{2\pi c_\infty}H^{1/12}",
         r"p_E=\frac{b_E^2}{2\pi c_\infty}",
         r"\Reg_E=\Reg_{\SB}(E)=2^r\Reg_{[0]}(E)",
-        r"R^2=\frac{\eta h}{12\sigma}",
-        r"K=\frac{400\sigma^2}{1-\eta}",
-        r"\Reg_E&\ge\frac{v_r^2}{K^2}\left(\frac{\eta h}{12\sigma}\right)^r",
-        r"\mu_E&\ge\frac{h}{12\sigma(800\sigma^2)^2}",
-        r"\Reg_E\ge\frac1{(800\sigma^2)^2}\left(\frac{h}{6\sigma r}\right)^r",
+        r"R_0^2=h/(12\sigma)", r"C_0=160",
+        r"\sum_{v\in\Lambda}\left(1-\frac{\|v-x\|^2}{R_0^2}\right)_+\le C_0\sigma^2",
+        r"K=C_0\sigma^2/(1-\eta)",
+        r"\Reg_E&\ge\frac{4v_r^2}{(r+2)^2(C_0\sigma^2)^2}\left(\frac{h}{12\sigma}\right)^r",
+        r"\mu_E&\ge\frac{8R_0^2}{9(C_0\sigma^2)^2}",
+        r"\Reg_E\ge\frac1{(320\sigma^2)^2}\left(\frac{h}{6\sigma r}\right)^r",
         r"\ge\frac1{12}\left(n^2 h/\sigma-n\sigma h\right)",
         r"R_T=\frac hT+2(e^{T/2}-1)",
         r"B_T=\frac{h\log 2}{T}+4(e^{T/2}-1)",
@@ -127,14 +128,17 @@ def check_statements(tex):
         r"d_0=\tfrac12\exp\left(\int_0^1\frac{\tanh^2 u}{u}\,du"
         r"-\int_1^\infty\frac{\operatorname{sech}^2u}{u}\,du\right)<\tfrac23",
         r"\sE\,C_E\Reg_E\le p_E H^{1/12}e^{B_T}(2T/3)^r",
-        r"\frac{\sE\,C_E}{p_E H^{1/12}}\le e^{B_T}(800\sigma^2)^2"
+        r"\frac{\sE\,C_E}{p_E H^{1/12}}\le e^{B_T}(320\sigma^2)^2"
         r"\left(4\sigma\,\frac{rT}{h}\right)^r",
-        r"M=6d_0/(\pi e)<1/2",
-        r"D_r=\frac{(2\pi e/r)^r}{v_r^2}\left(1+\frac2r\right)^r\left(\frac{r+2}{2}\right)^2",
-        r"\frac{\sE\,C_E}{p_E H^{1/12}}\le e^{B_T}(400\sigma^2)^2D_r(M\sigma y)^r",
-        r"\Reg_E^{-1}\le(800s^2)^2(18s/T)^r",
-        r"\log2+\log^+(Ms)+O_s\left(\frac1{\log h}\right)",
-        r"\log2+\log^+(M\sigma)+O\left(\frac{1+\log\sigma}{\log h}\right)",
+        r"M=6d_0/(\pi e)", r"M'=3d_0\log2/\pi<0.409",
+        r"D_r=\frac{(2\pi e/r)^r}{v_r^2}\left(\frac{r+2}{2}\right)^2",
+        r"\frac{\sE\,C_E}{p_E H^{1/12}}\le\exp(\widetilde B_T)(C_0\sigma^2)^2D_r(M\sigma rT/h)^r",
+        r"T=\min(L,hb/r)", r"b+y\log(M\sigma y),&0\le y\le b",
+        r"y\log(2M'\sigma),&y\ge b",
+        r"\log2+\log^+(M's)+O_s\left(\frac1{\log h}\right)",
+        r"\log2+\log^+(M'\sigma)+O\left(\frac{1+\log\sigma}{\log h}\right)",
+        r"\sigma_E\le1.1", r"r\ge((\log2)/2)h/\log h",
+        r"\sE\,C_E\le H^{1/12}\exp(-r/10)",
         r"\le\frac{\log H}{2\log\log H}\left(\log2+O\left(\frac1{\log\log H}\right)\right)",
         r"\sE\,\max\{1,\Reg_E\}\,C_E\ll_\eps N^{1/2+\eps}",
         r"r&\le h_K/T+2m(e^{T/2}-1)",
@@ -336,28 +340,32 @@ def check_analytic():
 
 
 def check_combination():
-    assert 16**2 == 2*128 and 5**2*4**2 == 400 and 400*2 == 800
+    assert 16**2 == 2*128 and 10*4**2 == 160 and 160*2 == 320
     assert Q(2, 3)*6 == 4 and 4*3 == 12 and 6*3 == 18
     for sigma in (Q(1), Q(7, 3), Q(6), Q(10**8)):
         h = Q(101, 3)
         for r in (1, 2, 3, 20, 100):
             for eta in (Q(1, 2), Q(r, r+2)):
                 radius2 = eta*h/(12*sigma)
-                count = 400*sigma**2/(1-eta)
-                n = count/400
+                count = 160*sigma**2/(1-eta)
+                n = count/160
                 assert (n*n*h/sigma - n*sigma*h)/12 == n*n*radius2
                 if eta == Q(1, 2):
-                    assert 2*radius2/count**2 == h/(12*sigma*(800*sigma**2)**2)
+                    assert 2*radius2/count**2 == h/(12*sigma*(320*sigma**2)**2)
                     reg = (4*radius2/r)**r/count**2
                     t = Q(11, 4)
-                    assert reg == (h/(6*sigma*r))**r/(800*sigma**2)**2
-                    assert (2*t/3)**r/reg == (800*sigma**2)**2*(4*sigma*r*t/h)**r
+                    assert reg == (h/(6*sigma*r))**r/(320*sigma**2)**2
+                    assert (2*t/3)**r/reg == (320*sigma**2)**2*(4*sigma*r*t/h)**r
                 if eta == Q(r, r+2):
-                    assert count**2/eta**r == (400*sigma**2)**2*Q(r+2, 2)**2*Q(r+2, r)**r
-                    # Clear d0^r, T^r, v_r^2 and (pi*e)^r in (fine).
-                    direct = count**2/radius2**r
-                    optimized = (400*sigma**2)**2*(Q(2, r)*6*sigma*r/h)**r
-                    assert direct == optimized*Q(r+2, r)**r*Q(r+2, 2)**2
+                    weight = 160*sigma**2
+                    assert n*(1-radius2/(h/(12*sigma))) == sigma**2
+                    # Divide the weighted regulator by v_r^2.
+                    weighted = (h/(12*sigma))**r*Q(2, r+2)**2/weight**2
+                    assert weighted == radius2**r/count**2*Q(r+2, r)**r
+                    # Cancel d0^r, T^r, v_r^2 and (pi*e)^r in (fine).
+                    direct = 1/weighted
+                    optimized = weight**2*(Q(2, r)*6*sigma*r/h)**r
+                    assert direct == optimized*Q(r+2, 2)**2
     # Uniform error after changing from conductor to height. The maximum
     # of (1+t)^3 exp(-t) is at t=2. Bound exp(t) below by a cubic.
     for t in (Q(0), Q(1, 10), Q(1), Q(10**6)):

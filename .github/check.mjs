@@ -8,9 +8,9 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q';
-const version = '2.0.1';
-const date = 'December 28, 2026';
-const isoDate = '2026-12-28';
+const version = '3.0.0';
+const date = 'December 29, 2026';
+const isoDate = '2026-12-29';
 const author = 'omoriray';
 
 function checkTree(dir) {
@@ -46,7 +46,7 @@ function checkPaper(path) {
   assert.doesNotMatch(src, /check\s*\.\s*mjs|\.github/i, 'Infrastructure in ' + path);
   const tex = src.replaceAll('\r\n', '\n').replace(/(?<!\\)%.*/g, '');
   assert.match(tex, /hypertexnames=false/);
-  assert.match(tex, /scripts\/verify\\_certificates\.py/);
+  assert.match(tex, /scripts\/verify\\_bounds\.py/);
   assert.match(tex, /\\tag\{EF\}/);
   const matches = pattern => Array.from(tex.matchAll(pattern), m => m[1]);
   const labels = matches(/\\label\{([^}]+)\}/g);
@@ -61,7 +61,7 @@ function checkPaper(path) {
   assert.deepEqual(cites.filter(k => !keys.includes(k)), [], 'Missing citations in ' + path);
   assert.deepEqual(keys.filter(k => !cites.includes(k)), [], 'Uncited entries in ' + path);
   for (const key of ['main', 'intermediate', 'cancel', 'period', 'height', 'analytic', 'ef',
-    'ball', 'fullball', 'fine', 'allheight', 'transfer']) {
+    'ball', 'fullball', 'fine', 'allheight', 'transfer', 'decay', 'box']) {
     assert(labels.includes(key), 'Missing label ' + key);
   }
   assert.deepEqual(matches(/pdftitle=\{([^}]*)\}/g), [title]);
@@ -155,5 +155,5 @@ assert.deepEqual(cff.match(/^ *authors:\n(?: +- .*\n)+/gm),
 console.log('ASCII, metadata and edition sync passed');
 
 assert.match(metadata.description, /OpenAI Codex.*Section 1\.1/);
-execFileSync('python', ['-I', '-B', 'scripts/verify_certificates.py'], { stdio: 'inherit' });
+execFileSync('python', ['-I', '-B', 'scripts/verify_bounds.py'], { stdio: 'inherit' });
 console.log('All checks passed.');
