@@ -2,14 +2,14 @@
   "title": "Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q",
   "upload_type": "publication",
   "publication_type": "preprint",
-  "version": "3.0.0",
+  "version": "3.1.0",
   "publication_date": "2026-12-29",
   "creators": [
     {
       "name": "omoriray"
     }
   ],
-  "description": "Assuming strong BSD and elliptic-curve RH, we bound the order of the Tate-Shafarevich group times the finite Tamagawa product by H^(1/12) exp(((log 2)/2 + o(1)) log H / log log H) uniformly in rank, with no Szpiro restriction. We give explicit rank-dependent estimates, a sharp real-period bound and an unconditional weighted count in translated balls. The conductor-scale loss retains the rank-zero leading constant for Szpiro ratio at most 2.45. Adding modified Szpiro gives the conductor exponent 1/2 + epsilon with max(1, Reg) retained. omoriray is the sole responsible human author. OpenAI Codex assisted with mathematical development, drafting, review and computational checks. Section 1.1 explains the scope and limitations of this assistance.",
+  "description": "Theorem D gives an unconditional weighted count in translated height balls and a regulator lower bound free of logarithmic losses in the Szpiro ratio. Assuming strong BSD and elliptic-curve RH, Theorem B gives a rank-uniform bound for the order of the Tate-Shafarevich group times the finite Tamagawa product. After division by the regulator the bound is H^(1/12) exp(((log 2)/2 + o(1)) log H / log log H) with no Szpiro restriction. Adding modified Szpiro gives the conductor exponent 1/2 + epsilon with max(1, Reg) retained. Independent concurrent work of Minh Khoa Pham obtains the same all-rank conductor exponent and analytic constant d0 = exp(C0)/2. omoriray is the sole responsible human author. OpenAI Codex assisted with mathematical development, drafting, review and computational checks. Section 1.1 explains the scope and limitations of this assistance.",
   "license": "cc-by-4.0",
   "keywords": [
     "elliptic curves",

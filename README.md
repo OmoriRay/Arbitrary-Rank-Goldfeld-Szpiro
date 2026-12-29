@@ -2,11 +2,11 @@
 
 [Preprint](paper/main.pdf) | [TLMS edition](paper/tlms-submission.pdf) | [Source](paper/main.tex)
 
-Version 3.0.0, December 29, 2026.
+Version 3.1.0, December 29, 2026.
 
 **Sole responsible author** omoriray
 
-Assuming strong BSD and elliptic-curve RH, we bound the order of the Tate-Shafarevich group times the finite Tamagawa product by H^(1/12) exp(((log 2)/2 + o(1)) log H / log log H) uniformly in rank, with no Szpiro restriction. We give explicit rank-dependent estimates, a sharp real-period bound and an unconditional weighted count in translated balls. The conductor-scale loss retains the rank-zero leading constant for Szpiro ratio at most 2.45. Adding modified Szpiro gives the conductor exponent 1/2 + epsilon with max(1, Reg) retained.
+Theorem D gives an unconditional weighted count in translated height balls and a regulator lower bound free of logarithmic losses in the Szpiro ratio. Assuming strong BSD and elliptic-curve RH, Theorem B gives a rank-uniform bound for the order of the Tate-Shafarevich group times the finite Tamagawa product. After division by the regulator the bound is H^(1/12) exp(((log 2)/2 + o(1)) log H / log log H) with no Szpiro restriction. Adding modified Szpiro gives the conductor exponent 1/2 + epsilon with max(1, Reg) retained. Independent concurrent work of Minh Khoa Pham obtains the same all-rank conductor exponent and analytic constant d0 = exp(C0)/2.
 
 Here H = max(|c4|^3, c6^2) on a global minimal equation, N is the
 conductor, and sigma = log|Delta| / log N. All logarithms are natural.
@@ -30,7 +30,16 @@ conductor, and sigma = log|Delta| / log N. All logarithms are natural.
   the period, dual regulator and both torsion orders. All cited December
   2026 conjectural inputs are treated as hypotheses here.
 
-## Changes in v3.0.0
+## Changes in v3.1.0
+
+Section 1 now compares the all-rank result with
+[Minh Khoa Pham, Theorems 1.1-1.2](https://hexagonmath.org/pdf/2612.09529v1)
+(December 27, 2026). Pham and Axiom Math use Petsche's regulator bound.
+Our principal advances are the unconditional regulator improvement in
+Theorem D and the explicit height loss after division in Theorem B.
+The proofs are unchanged.
+
+## Quantitative refinements
 
 Theorem D in Section 1 uses ten real arcs for either discriminant sign.
 This is the least uniform count for connected arcs with positive local

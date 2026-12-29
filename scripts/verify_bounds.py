@@ -154,4 +154,4 @@ if __name__ == "__main__":
     check_arcs()
     check_weighted_balls()
     check_constants()
-    print("All v3.0.0 checks PASS.")
+    print("All v3.1.0 checks PASS.")

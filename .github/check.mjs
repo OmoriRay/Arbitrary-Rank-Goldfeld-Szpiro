@@ -8,7 +8,7 @@ import { execFileSync, spawnSync } from 'node:child_process';
 process.chdir(fileURLToPath(new URL('../', import.meta.url)));
 const read = path => readFileSync(path, 'latin1');
 const title = 'Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over Q';
-const version = '3.0.0';
+const version = '3.1.0';
 const date = 'December 29, 2026';
 const isoDate = '2026-12-29';
 const author = 'omoriray';

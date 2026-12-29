@@ -30,7 +30,7 @@
 \newcommand{\sE}{\#\Sha(E/\Q)}
 \title[Arbitrary-rank Goldfeld-Szpiro bounds]{Arbitrary-Rank Goldfeld-Szpiro Bounds, Real-Period Normalization, and Regulator Cancellation for Elliptic Curves over $\Q$}
 \author{omoriray}
-\date{December 29, 2026 (v3.0.0)}
+\date{December 29, 2026 (v3.1.0)}
 \subjclass[2020]{Primary 11G05, 11G40; Secondary 11M41}
 \keywords{Goldfeld--Szpiro conjecture, elliptic curves, Tate--Shafarevich groups,
 canonical heights, real periods, regulators, explicit formula}
@@ -38,9 +38,13 @@ canonical heights, real periods, regulators, explicit formula}
 \begin{abstract}
 For an elliptic curve over the rationals let $N$ be its conductor,
 $H=\max(|c_4|^3,c_6^2)$ its minimal invariant height and $r$ its rank.
-Assuming strong Birch and Swinnerton-Dyer and elliptic-curve RH, we
-bound the order of the Tate--Shafarevich group times the finite
-Tamagawa product $C_E$. Uniformly in rank we have
+Theorem~D gives an unconditional count in translated height balls.
+It yields a regulator lower bound proportional to the inverse
+$(r+4)$th power of the Szpiro ratio in positive rank, with no
+logarithmic loss in that ratio. Assuming strong Birch and
+Swinnerton-Dyer and elliptic-curve RH, Theorem~B gives the following
+rank-uniform bound after division by the regulator, where $C_E$
+is the finite Tamagawa product:
 \[
  \sE\,C_E\le H^{1/12}
  \exp\left(\left(\frac{\log 2}{2}+o(1)\right)
@@ -49,14 +53,11 @@ Tamagawa product $C_E$. Uniformly in rank we have
 No bound on the Szpiro ratio is required. For bounded
 ratio the loss is $\exp(O(\log N/\log\log N))$. Up to ratio
 $2.45$ the same leading constant holds on the conductor scale.
-We give finite inequalities before and after division by the regulator,
-retaining the contribution of every central zero. An unconditional
-count of points in translated height balls yields a regulator
-lower bound proportional to the inverse $(r+4)$th power of the
-actual Szpiro ratio in positive rank. A quartic
-integral gives the sharp period constant for each real topology.
 Adding modified Szpiro gives the conductor exponent $1/2+\varepsilon$
-uniformly in rank, with the larger of one and the regulator retained.
+with the larger of one and the regulator retained. In independent
+concurrent work (Hexagon 2612.09529v1), Minh Khoa Pham obtains
+the same all-rank conductor exponent and the same analytic constant
+$d_0=\tfrac12\exp(C_0)\approx0.616534$ (in Pham's notation).
 \end{abstract}
 \maketitle
 \tableofcontents
@@ -71,11 +72,22 @@ of the same order. We keep the two factors separate until the last
 step. At the scale $r\asymp\log N/\log\log N$ their interaction
 affects even the order of the error in the exponent.
 
-We retain the central contribution in the hyperbolic kernel of
-\cite[Section~3]{Pham} for arbitrary multiplicity. On the arithmetic
-side we integrate a weighted count of small points over all ball
-centers. This allows the bandwidth to depend on the rank after
-division by the regulator.
+In independent concurrent work, Pham
+\cite[Theorems~1.1--1.2]{Pham2} obtains the all-rank conductor
+exponent $1/2+\eps$ and the same analytic constant
+$d_0=\tfrac12\exp(C_0)$, where $C_0$ denotes the exponent in
+\eqref{offset}, distinct from the counting constant in
+Theorem~\ref{height}.
+
+Our principal results concern the regulator and the precision of
+the bound after division. Theorem~\ref{height} integrates a weighted
+count over all ball centers to remove the logarithmic loss in the
+Szpiro ratio unconditionally. We retain the central contribution in
+the hyperbolic kernel of \cite[Section~3]{Pham} for arbitrary
+multiplicity and choose the bandwidth as a function of rank.
+Under (SB) and (RH), Theorem~\ref{cancel} then gives the coefficient
+$(\log 2)/2$ of $\log H/\log\log H$ in the exponent uniformly in
+rank, without a Szpiro hypothesis.
 
 \subsection{Methodology and AI Assistance Disclosure}
 % BEGIN_DISCLOSURE
@@ -254,19 +266,26 @@ by Proposition~8.\\
 \begin{tabular}[t]{@{}l@{}}Autissier--Hindry--\\Pazuki (2018) \cite{AHP}\end{tabular} &
 For $K$ classes of squared norm at most $R^2$ in a centered
 ball, $\Reg_E\ge (R^2/r)^r/K^2$ (Lemma~3.4).\\
-Pham (Dec.\ 2026) \cite{Pham} &
+Pham (2026) \cite{Pham} &
 Explicit bounds for $r=0,1$, with leading analytic constant
 $(\log2)/2$ (Theorems~1.3--1.5).\\
+Pham (Dec.\ 27) \cite{Pham2} &
+Independent all-rank bound $S\ll_\eps N^{1/2+\eps}$ using
+Petsche, with the same $d_0=\tfrac12\exp(C_0)$ (Theorems~1.1--1.2).\\
 Axiom Math (2026) \cite{Ax} &
 Proposition~13.2 gives $S\ll_\eps H^{1/12+\eps}$
 uniformly in rank, using Petsche.\\
-This paper (v3.0.0) &
+This paper (v3.1.0) &
 $S C_E\le H^{1/12}\exp(((\log2)/2+o(1))F(H))$ in all ranks
-under (SB), (RH). Theorem~\ref{height} is unconditional.\\ \hline
+after division under (SB), (RH) (Theorem~\ref{cancel}).
+Unconditional translated counts and a logarithm-free regulator
+bound (Theorem~\ref{height}).\\ \hline
 \end{tabular}
 \end{center}
 
-In detail, Petsche's Theorem~2 gives
+Pham \cite{Pham2} and Axiom Math \cite{Ax} both use Petsche's
+regulator bound. To see the gain from counting translates,
+recall that Petsche's Theorem~2 gives
 $\mu_E\gg h/(\sigma^5\log^2(2\sigma))$.
 Equation~\eqref{reglower} removes both logarithmic factors.
 Using just that earlier minimum in a determinant bound costs
@@ -1439,6 +1458,14 @@ M. K. Pham,
 Mordell--Weil rank bounds, high-rank conductor lower bounds, and explicit
 Goldfeld--Szpiro bounds in ranks 0 and 1},
 Hexagon preprint 2612.04909v1, December 2026.
+
+\bibitem[Pham2]{Pham2}
+Minh Khoa Pham,
+\href{https://hexagonmath.org/pdf/2612.09529v1}{All-Rank Goldfeld--Szpiro
+Bounds, Uniform Regulator Positivity, Vertical Zero Repulsion, Hindry
+Brauer--Siegel Fluctuations, and Complete Tate--Shafarevich Group
+Decidability},
+Hexagon preprint 2612.09529v1, December 27, 2026.
 
 \bibitem[AEC]{AEC}
 J. H. Silverman, \emph{The Arithmetic of Elliptic Curves},
